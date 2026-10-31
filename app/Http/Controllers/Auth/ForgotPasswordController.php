@@ -9,6 +9,6 @@ class ForgotPasswordController extends Controller
 {
     public function create(): View
     {
-        return view('Management.resetpwd');
+        return view('Management.forgot-password');
     }
 }
