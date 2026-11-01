@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -33,5 +35,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('message', fn (Request $r) => Limit::perMinute(10)->by($r->user()?->id ?: $r->ip()));
 
         Blade::directive('money', fn (string $expression) => "<?php echo e(\\App\\Support\\Money::format($expression)); ?>");
+        ResetPassword::createUrlUsing(function (User $user, string $token) {
+            return route('password.reset', ['token' => $token]);
+        });
     }
 }
