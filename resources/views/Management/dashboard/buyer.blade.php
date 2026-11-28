@@ -11,7 +11,7 @@
         <!-- TODO: changer avec les infos de la bdd -->
         <dl class="grid gap-3 sm:grid-cols-3">
             <div class="rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft">
-                <dd class="font-display text-2xl font-bold text-ink">2</dd>
+                <dd class="font-display text-2xl font-bold text-ink">{{$purchases->count()}}</dd>
                 <dt class="mt-1 text-sm text-ink/60">achats en cours</dt>
             </div>
             <div class="rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft">
@@ -25,7 +25,6 @@
         </dl>
 
         <!-- Mes achats en cours -->
-        <!-- TODO: a adapter avec les info de la BDD-->
         <section class="mt-10" aria-labelledby="titre-achats">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
@@ -36,41 +35,39 @@
             </div>
 
             <ul class="mt-6 space-y-3">
-                <li class="flex flex-col gap-4 rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft sm:flex-row sm:items-center">
-                    <span class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-sage-100 text-2xl" aria-hidden="true">🚲</span>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h3 class="font-display font-semibold text-ink">Vélo de ville — 3 vitesses</h3>
-                            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700">En discussion</span>
+                @forelse ($purchases as $purchase)
+                    @php
+                        $article = $purchase->article;
+                        $status = $purchase->purchaseStatusFor($user);
+                    @endphp
+                    <li class="flex flex-col gap-4 rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft sm:flex-row sm:items-center">
+                        <span class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-sage-100 font-display text-xl font-bold text-sage-700" aria-hidden="true">
+                            {{ Str::upper(Str::substr($article->title, 0, 1)) }}
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-display font-semibold text-ink">{{ $article->title }}</h3>
+                                <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $status['classes'] }}">{{ $status['label'] }}</span>
+                                @if ($purchase->unread_count)
+                                    <span class="rounded-full bg-terracotta-500 px-2 py-0.5 text-[11px] font-bold text-paper">{{ $purchase->unread_count }} non {{ Str::plural('lu', $purchase->unread_count) }}</span>
+                                @endif
+                            </div>
+                            <p class="mt-1 text-sm text-ink/60">
+                                <span class="font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</span>
+                                · {{ $article->seller?->name }}
+                                · {{ $article->location }}
+                                @if ($purchase->latestMessage)
+                                    · dernier message {{ $purchase->latestMessage->created_at->diffForHumans() }}
+                                @endif
+                            </p>
                         </div>
-                        <p class="mt-1 text-sm text-ink/60"><span class="font-semibold text-terracotta-600">45&nbsp;€</span> · Camille · Quartier des Tilleuls · en discussion avec Camille</p>
-                    </div>
-                    <a href="{{ route('articles.show', 1) }}" class="shrink-0 rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-center text-sm font-semibold text-ink transition hover:border-ink/30">Voir la discussion</a>
-                </li>
-
-                <li class="flex flex-col gap-4 rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft sm:flex-row sm:items-center">
-                    <span class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-terracotta-100 text-2xl" aria-hidden="true">🪑</span>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h3 class="font-display font-semibold text-ink">Lot de 2 chaises en bois</h3>
-                            <span class="rounded-full bg-sage-100 px-2.5 py-0.5 text-xs font-semibold text-sage-700">Remise prévue samedi</span>
-                        </div>
-                        <p class="mt-1 text-sm text-ink/60"><span class="font-semibold text-terracotta-600">20&nbsp;€</span> · Yannick · Centre-ville · rendez-vous confirmé à 10 h</p>
-                    </div>
-                    <a href="{{ route('articles.show', 1) }}" class="shrink-0 rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-center text-sm font-semibold text-ink transition hover:border-ink/30">Voir la discussion</a>
-                </li>
-
-                <li class="flex flex-col gap-4 rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft sm:flex-row sm:items-center">
-                    <span class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-sky-100 text-2xl" aria-hidden="true">☕</span>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h3 class="font-display font-semibold text-ink">Machine à café à capsules</h3>
-                            <span class="rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-semibold text-ink/60">En attente de réponse</span>
-                        </div>
-                        <p class="mt-1 text-sm text-ink/60"><span class="font-semibold text-terracotta-600">30&nbsp;€</span> · Marc (toi) · Faubourg Nord · message envoyé hier</p>
-                    </div>
-                    <a href="{{ route('articles.show', 1) }}" class="shrink-0 rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-center text-sm font-semibold text-ink transition hover:border-ink/30">Voir la discussion</a>
-                </li>
+                        <a href="" class="shrink-0 rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-center text-sm font-semibold text-ink transition hover:border-ink/30">Voir la discussion</a>
+                    </li>
+                @empty
+                    <li class="rounded-2xl border border-dashed border-ink/15 bg-paper p-6 text-center text-sm text-ink/60">
+                        Aucun achat en cours pour l'instant.
+                    </li>
+                @endforelse
             </ul>
         </section>
 

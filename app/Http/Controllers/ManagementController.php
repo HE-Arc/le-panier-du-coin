@@ -4,14 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\ArticleView;
+use App\Models\Conversation;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ManagementController extends Controller
 {
-    public function dashboardBuyer(): View{
-        return view('Management.dashboard.buyer');
+    public function dashboardBuyer(Request $request): View{
+        $user = $request->user();
+
+        $purchases = Conversation::purchasesOf($user)
+            ->get();
+
+        return view('Management.dashboard.buyer', compact('user','purchases'));
     }
 
     public function dashboardSeller(Request $request): View
