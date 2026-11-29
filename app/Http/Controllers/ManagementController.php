@@ -51,6 +51,12 @@ class ManagementController extends Controller
         $averageRating = Review::whereIn('article_id', $articles->modelKeys())
             ->avg('rating');
 
+        $incoming = Conversation::salesOf($request->user())->get();
+        $unreadIncomingCount = $incoming->sum('unread_count');
+
+
+        return view('Management.dashboard.seller', compact('articles', 'activeArticlesCount', 'viewCounterMonthly', 'averageRating', 'incoming', 'unreadIncomingCount'));
+
 
         return view('Management.dashboard.seller', compact('articles', 'activeArticlesCount', 'viewCounterMonthly', 'averageRating'));
     }

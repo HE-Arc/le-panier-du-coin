@@ -76,4 +76,22 @@ class Conversation extends Model
 
         return ['label' => 'En discussion', 'classes' => 'bg-amber-100 text-amber-700'];
     }
+
+    public function scopeSalesOf(Builder $query, User $user): Builder{
+        return $query
+            ->where(fn ($q) => $q
+                ->whereHas('article', fn ($a) => $a->where('seller_id', $user->id))
+                ->orWhere(fn ($r) => $r
+                    ->whereHas('participants', fn ($p) => $p->whereKey($user->id))
+                    ->whereHas('request', fn ($d) => $d->where('requester_id', '!=', $user->id))))
+            ->has('messages')
+            ->with(['article', 'request', 'participants', 'latestMessage'])
+            ->withUnreadCountFor($user)
+            ->latest('updated_at');
+    }
+
+    // L'autre personne de la conversation (l'interlocuteur)
+    public function otherParticipant(User $user): ?User{
+        return $this->participants->firstWhere('id', '!=', $user->id);
+    }
 }
