@@ -145,7 +145,7 @@
                         $last = $conversation->latestMessage;
                     @endphp
                     <li>
-                        <a href=""
+                        <a href="{{ route('conversations.show', $conversation) }}"
                            class="flex gap-3 rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft transition hover:border-terracotta-300">
                         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sage-100 text-sm font-bold text-sage-700" aria-hidden="true">
                             {{ Str::upper(Str::substr($buyer?->name ?? '?', 0, 2)) }}
