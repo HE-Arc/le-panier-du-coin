@@ -15,7 +15,7 @@
                 <dt class="mt-1 text-sm text-ink/60">achats en cours</dt>
             </div>
             <div class="rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft">
-                <dd class="font-display text-2xl font-bold text-ink">1</dd>
+                <dd class="font-display text-2xl font-bold text-ink">{{$requests->count()}}</dd>
                 <dt class="mt-1 text-sm text-ink/60">demande déposée</dt>
             </div>
             <div class="rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft">
