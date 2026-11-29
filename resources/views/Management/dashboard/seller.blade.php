@@ -80,7 +80,8 @@
                                 <a href="{{ route('articles.show', $article) }}" class="font-semibold text-terracotta-600 hover:text-terracotta-700">Voir</a>
                                 <span class="mx-1 text-ink/25" aria-hidden="true">·</span>
                                 <a href="{{ route('articles.edit', $article) }}" class="font-semibold text-ink/70 hover:text-ink">Éditer</a>
-                                <form method="POST" action="{{ route('articles.destroy', $article) }}" class="inline">
+                                <form method="POST" action="{{ route('articles.destroy', $article) }}" class="inline"
+                                      onsubmit="return confirm('Supprimer définitivement cette annonce ?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="font-semibold text-ink/70 hover:text-ink">Supprimer</button>
