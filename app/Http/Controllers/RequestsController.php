@@ -13,7 +13,7 @@ use Illuminate\View\View;
 
 class RequestsController extends Controller
 {
-        private const PAR_PAGE = 6;
+    private const PAR_PAGE = 6;
 
     // Liste des demandes, filtrée selon les paramètres de l'URL
     public function index(Request $request): View {
@@ -55,6 +55,43 @@ class RequestsController extends Controller
             ->with('success', 'Demande publiée.');
     }
 
+    // Page "Gérer" : formulaire de modification d'une demande
+    public function edit(Request $request, Demande $demande): View
+    {
+        $this->authorizeOwner($request, $demande);
+
+        return view('Articles.request_edit', [
+            'demande' => $demande,
+            'categories' => Category::query()->orderBy('title')->get(),
+            'statuses' => RequestStatus::cases(),
+            'quartiers' => ArticlesController::QUARTIERS,
+            'quartierSlug' => array_search($demande->location, ArticlesController::QUARTIERS, true) ?: null,
+        ]);
+    }
+
+    // Mise à jour d'une demande
+    public function update(Request $request, Demande $demande): RedirectResponse
+    {
+        $this->authorizeOwner($request, $demande);
+
+        $demande->update($this->validateDemande($request, withStatus: true));
+
+        return redirect()
+            ->route('dashboard.buyer')
+            ->with('success', 'Demande mise à jour.');
+    }
+
+    // Suppression d'une demande
+    public function destroy(Request $request, Demande $demande): RedirectResponse
+    {
+        $this->authorizeOwner($request, $demande);
+        $demande->delete();
+
+        return redirect()
+            ->route('dashboard.buyer')
+            ->with('success', 'Demande supprimée.');
+    }
+
     // Validation commune au dépôt et à la modification, renvoie les attributs du modèle
     private function validateDemande(Request $request, bool $withStatus = false): array
     {
@@ -78,5 +115,10 @@ class RequestsController extends Controller
             'location' => ArticlesController::QUARTIERS[$validated['quartier']],
             'status' => $withStatus ? $validated['statut'] : null,
         ], fn ($value) => $value !== null);
+    }
+
+    private function authorizeOwner(Request $request, Demande $demande): void
+    {
+        abort_unless($request->user()?->id === $demande->requester_id, 403);
     }
 }

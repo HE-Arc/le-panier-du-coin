@@ -52,6 +52,18 @@ Route::get('/demandes/creer', [RequestsController::class, 'create'])
 Route::post('/demandes', [RequestsController::class, 'store'])
     ->middleware('auth')
     ->name('requests.store');
+Route::get('/demandes/{demande}/editer', [RequestsController::class, 'edit'])
+    ->middleware('auth')
+    ->whereUuid('demande')
+    ->name('requests.edit');
+Route::put('/demandes/{demande}', [RequestsController::class, 'update'])
+    ->middleware('auth')
+    ->whereUuid('demande')
+    ->name('requests.update');
+Route::delete('/demandes/{demande}', [RequestsController::class, 'destroy'])
+    ->middleware('auth')
+    ->whereUuid('demande')
+    ->name('requests.destroy');
 
 //-------------------------------------------- Routes pour les utilisateurs --------------------------------------------
 Route::get('/connexion', [AuthenticatedSessionController::class, 'create'])
