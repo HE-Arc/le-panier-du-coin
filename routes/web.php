@@ -8,6 +8,7 @@ use App\Http\Controllers\ManagementController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RequestsController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ConversationsController;
 
 //------------------------------------------- Routes pour element "statique" -------------------------------------------
 Route::get('/', [PageController::class, 'index'])
@@ -92,3 +93,17 @@ Route::get('/tableau-de-bord/vendeur', [ManagementController::class, 'dashboardS
     ->name('dashboard.seller');
 Route::get('/profil-vendeur', [ManagementController::class, 'seller'])
     ->name('seller');
+
+//--------------------------------------- Routes pour la messagerie/conversation ---------------------------------------
+Route::get('/messages/{conversation}', [ConversationsController::class, 'show'])
+    ->middleware('auth')
+    ->whereUuid('conversation')
+    ->name('conversations.show');
+Route::post('/messages/{conversation}', [ConversationsController::class, 'reply'])
+    ->middleware('auth')
+    ->whereUuid('conversation')
+    ->name('conversations.reply');
+Route::post('/annonces/{article}/contacter', [ConversationsController::class, 'contact'])
+    ->middleware('auth')
+    ->whereUuid('article')
+    ->name('articles.contact');

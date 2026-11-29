@@ -94,4 +94,29 @@ class Conversation extends Model
     public function otherParticipant(User $user): ?User{
         return $this->participants->firstWhere('id', '!=', $user->id);
     }
+
+    // L'utilisateur participe-t-il à la conversation ?
+    public function hasParticipant(User $user): bool{
+        return $this->participants()->whereKey($user->id)->exists();
+    }
+
+    // Marque comme lus les messages reçus par l'utilisateur
+    public function markAsReadFor(User $user): void{
+        $this->messages()
+            ->where('sender_id', '!=', $user->id)
+            ->whereNull('read_at')
+            ->update(['read_at' => now()]);
+    }
+
+    // Ajoute un message envoyé par l'utilisateur et remonte la conversation en tête de liste
+    public function reply(User $user, string $body): Message{
+        $message = $this->messages()->create([
+            'sender_id' => $user->id,
+            'body' => $body,
+        ]);
+
+        $this->touch();
+
+        return $message;
+    }
 }
