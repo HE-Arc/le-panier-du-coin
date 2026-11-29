@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 #[Fillable([
     'requester_id',
@@ -48,6 +49,13 @@ class Request extends Model
     // Récupération des réponses reçues
     public function answers(): HasMany{
         return $this->hasMany(Answer::class);
+
+    }
+
+    // Récupération de tous les messages échangés au sujet de la demande
+    public function messages(): HasManyThrough
+    {
+        return $this->hasManyThrough(Message::class, Conversation::class);
     }
 
     public function scopeFilter(Builder $query, array $filters): Builder{

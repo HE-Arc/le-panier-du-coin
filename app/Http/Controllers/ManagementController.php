@@ -17,7 +17,14 @@ class ManagementController extends Controller
         $purchases = Conversation::purchasesOf($user)
             ->get();
 
-        return view('Management.dashboard.buyer', compact('user','purchases'));
+        $requests = $user->requests()
+            ->withCount(['answers', 'messages as unread_count' => fn ($q) => $q
+                ->where('messages.sender_id', '!=', $user->id)
+                ->whereNull('messages.read_at')])
+            ->latest()
+            ->get();
+
+        return view('Management.dashboard.buyer', compact('user','purchases', 'requests'));
     }
 
     public function dashboardSeller(Request $request): View
