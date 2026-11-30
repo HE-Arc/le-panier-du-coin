@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable([
     'title',
@@ -98,7 +99,7 @@ class Article extends Model
         })
         // 5. Filtre par quartier
         ->when($filters['quartier'] ?? null, function ($query, $quartier) {
-            // Note: on traduit le slug du quartier en libellé si nécessaire, 
+            // Note: on traduit le slug du quartier en libellé si nécessaire,
             // ou on cherche directement selon ce que vous stockez en BDD
             $query->where('location', $quartier);
         })
@@ -167,5 +168,27 @@ class Article extends Model
     // Récupération des vies pour les stats
     public function articleViews(): HasMany{
         return $this->hasMany(ArticleView::class);
+    }
+
+    // L'annonce peut-elle encore être contactée (ni vendue, ni en brouillon) ?
+    public function isContactable(): bool
+    {
+        return ! in_array($this->status, [ArticleStatus::Sold, ArticleStatus::Draft], true);
+    }
+
+// Retrouve ou crée la discussion entre un acheteur et le vendeur de l'annonce
+    public function openConversationWith(User $buyer): Conversation
+    {
+        $existing = $this->conversations()
+            ->whereNull('request_id')
+            ->whereHas('participants', fn ($q) => $q->whereKey($buyer->id))
+            ->first();
+
+        return $existing ?? DB::transaction(function () use ($buyer) {
+            $conversation = $this->conversations()->create();
+            $conversation->participants()->attach([$buyer->id, $this->seller_id]);
+
+            return $conversation;
+        });
     }
 }

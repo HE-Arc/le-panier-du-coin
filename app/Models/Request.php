@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable([
     'requester_id',
@@ -101,5 +102,29 @@ class Request extends Model
     public function conversations(): HasMany
     {
         return $this->hasMany(Conversation::class);
+    }
+
+    // La demande accepte-t-elle encore des réponses ?
+    public function isContactable(): bool
+    {
+        return $this->status !== RequestStatus::Fulfilled;
+    }
+
+// Retrouve ou crée la discussion entre un répondant et le demandeur
+    public function openConversationWith(User $responder): Conversation
+    {
+        $existing = $this->conversations()
+            ->whereHas('participants', fn ($q) => $q->whereKey($responder->id))
+            ->first();
+
+        return $existing ?? DB::transaction(function () use ($responder) {
+            $conversation = $this->conversations()->create();
+            $conversation->participants()->attach([
+                $responder->id,
+                $this->requester_id,
+            ]);
+
+            return $conversation;
+        });
     }
 }

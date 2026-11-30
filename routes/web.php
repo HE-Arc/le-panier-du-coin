@@ -107,3 +107,7 @@ Route::post('/annonces/{article}/contacter', [ConversationsController::class, 'c
     ->middleware('auth')
     ->whereUuid('article')
     ->name('articles.contact');
+Route::post('/demandes/{demande}/contacter', [ConversationsController::class, 'contactRequest'])
+    ->middleware('auth')
+    ->whereUuid('demande')
+    ->name('requests.contact');
