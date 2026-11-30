@@ -3,23 +3,21 @@
 @section("content")
     @include('Management.dashboard._header', ['mode' => 'buyer'])
 
-    <!-- TODO: remettre en affichage les élément backend quand ils seront implémenté -->
     <!-- ============================ PANNEAU ACHETEUR ============================ -->
     <section aria-label="Tableau de bord acheteur" class="mx-auto max-w-6xl px-4 py-10">
 
         <!-- Chiffres clés acheteur -->
-        <!-- TODO: changer avec les infos de la bdd -->
         <dl class="grid gap-3 sm:grid-cols-3">
             <div class="rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft">
-                <dd class="font-display text-2xl font-bold text-ink">{{$purchases->count()}}</dd>
+                <dd class="font-display text-2xl font-bold text-ink">{{ $purchases->count() }}</dd>
                 <dt class="mt-1 text-sm text-ink/60">achats en cours</dt>
             </div>
             <div class="rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft">
-                <dd class="font-display text-2xl font-bold text-ink">{{$requests->count()}}</dd>
+                <dd class="font-display text-2xl font-bold text-ink">{{ $requests->count() }}</dd>
                 <dt class="mt-1 text-sm text-ink/60">demande déposée</dt>
             </div>
             <div class="rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft">
-                <dd class="font-display text-2xl font-bold text-terracotta-600">3</dd>
+                <dd class="font-display text-2xl font-bold text-terracotta-600">{{ $unreadMessagesCount }}</dd>
                 <dt class="mt-1 text-sm text-ink/60">messages non lus</dt>
             </div>
         </dl>
@@ -61,7 +59,7 @@
                                 @endif
                             </p>
                         </div>
-                        <a href="" class="shrink-0 rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-center text-sm font-semibold text-ink transition hover:border-ink/30">Voir la discussion</a>
+                        <a href="{{ route('conversations.show', $purchase) }}" class="shrink-0 rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-center text-sm font-semibold text-ink transition hover:border-ink/30">Voir la discussion</a>
                     </li>
                 @empty
                     <li class="rounded-2xl border border-dashed border-ink/15 bg-paper p-6 text-center text-sm text-ink/60">
@@ -100,7 +98,20 @@
                         </div>
                         <div class="mt-4 flex flex-wrap gap-3">
                             <a href="{{ route('requests.edit', $demande) }}" class="rounded-xl bg-sage-500 px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-sage-600">Gérer</a>
-                            <a href="" class="rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/30">Voir les réponses</a>
+
+                            @forelse ($demande->conversations as $conversation)
+                                <a href="{{ route('conversations.show', $conversation) }}"
+                                   class="rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/30">
+                                    Voir la réponse
+                                    @if ($demande->conversations->count() > 1)
+                                        de {{ $conversation->otherParticipant($user)?->name ?? 'ce vendeur' }}
+                                    @endif
+                                </a>
+                            @empty
+                                <span class="rounded-xl border border-dashed border-ink/15 px-4 py-2.5 text-sm font-semibold text-ink/40">
+                                    Pas encore de réponse
+                                </span>
+                            @endforelse
                         </div>
                     </div>
                 @empty
@@ -124,7 +135,7 @@
                     <input id="delete-password" name="password" type="password" required
                            class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
                     @error('password')
-                        <p class="mt-1 text-xs text-terracotta-600">{{ $message }}</p>
+                    <p class="mt-1 text-xs text-terracotta-600">{{ $message }}</p>
                     @enderror
                 </div>
                 <button type="submit" class="rounded-xl bg-terracotta-500 px-5 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">

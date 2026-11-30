@@ -48,6 +48,7 @@ class Conversation extends Model
 
     public function scopePurchasesOf(Builder $query, User $user): Builder{
         return $query
+            ->whereNull('request_id')
             ->whereHas('participants', fn ($q) => $q->whereKey($user->id))
             ->whereHas('article', fn ($q) => $q
                 ->where('seller_id', '!=', $user->id)

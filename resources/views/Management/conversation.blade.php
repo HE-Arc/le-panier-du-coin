@@ -37,7 +37,7 @@
 
                 <div class="flex flex-wrap gap-2">
                     @if ($demande)
-                        <a href="{{ $isSeller ? route('requests.index') : route('requests.answers', $demande) }}"
+                        <a href="{{ $isSeller ? route('requests.index') : route('dashboard.buyer') }}"
                            class="flex items-center gap-2 rounded-xl border border-ink/10 bg-cream px-3 py-2 transition hover:border-terracotta-300">
                         <span class="min-w-0">
                             <span class="block text-xs text-ink/55">Demande</span>

@@ -96,4 +96,10 @@ class Request extends Model
             'budgets' => [30, 50, 100, 150],
         ];
     }
+
+    // Conversations ouvertes suite aux réponses à cette demande
+    public function conversations(): HasMany
+    {
+        return $this->hasMany(Conversation::class);
+    }
 }
