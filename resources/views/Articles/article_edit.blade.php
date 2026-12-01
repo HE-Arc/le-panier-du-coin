@@ -142,8 +142,8 @@
                 <div>
                     <label for="quartier" class="font-display text-lg font-semibold text-ink">Quartier</label>
                     <select id="quartier" name="quartier" required class="mt-3 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink/80 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
-                        @foreach ($quartiers as $slug => $label)
-                            <option value="{{ $slug }}" @selected(old('quartier', $quartierSlug) === $slug)>{{ $label }}</option>
+                        @foreach ($quartiers as $quartier)
+                            <option value="{{ $quartier->value }}" @selected(old('quartier', $quartierSlug) === $quartier->value)>{{ $quartier->label() }}</option>
                         @endforeach
                     </select>
                 </div>

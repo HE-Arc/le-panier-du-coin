@@ -29,7 +29,7 @@
     <section class="mx-auto max-w-3xl px-4 py-8">
         <!-- TODO: brancher ce formulaire sur une route POST + validation + stockage des photos quand la BDD sera prête. -->
         <!-- TODO: changer action en onsubmit pour du JS-->
-        <form action="{{ route('articles.store') }}"  method=POST enctype="multipart/form-data" class="space-y-6">
+        <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
             <!-- ---------- Photos ---------- -->
             <fieldset class="rounded-2xl border border-ink/10 bg-paper p-5 shadow-soft sm:p-6">
@@ -156,10 +156,9 @@
                 <div>
                     <label for="quartier" class="font-display text-lg font-semibold text-ink">Quartier</label>
                     <select id="quartier" name="quartier" class="mt-3 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink/80 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
-                        <option value="centre-ville">Centre-ville</option>
-                        <option value="tilleuls" selected>Quartier des Tilleuls</option>
-                        <option value="faubourg-nord">Faubourg Nord</option>
-                        <option value="rue-des-ecoles">Rue des Écoles</option>
+                        @foreach ($quartiers as $quartier)
+                            <option value="{{ $quartier->value }}" @selected(old('quartier') === $quartier->value)>{{ $quartier->label() }}</option>
+                        @endforeach
                     </select>
                 </div>
 
