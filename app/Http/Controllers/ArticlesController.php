@@ -3,24 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ArticleCondition;
+use App\Enums\Quartier;
 use App\Models\Category;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\SearchArticleRequest;
+use App\Http\Requests\StoreArticleRequest;
 use App\Models\Article;
-use Illuminate\Validation\Rule;
 
 class ArticlesController extends Controller
 {
     // Slug du formulaire => libellé stocké dans articles.location
-    public const QUARTIERS = [
-        'centre-ville' => 'Centre-ville',
-        'tilleuls' => 'Quartier des Tilleuls',
-        'faubourg-nord' => 'Faubourg Nord',
-        'rue-des-ecoles' => 'Rue des Écoles',
-    ];
-
     // Méthode pour afficher tous les articles de la BDD
     public function index(): View{
         $articles = Article::forResearch([], 'pertinence')->paginate(9);
@@ -36,7 +31,7 @@ class ArticlesController extends Controller
         ]);
     }
 
-    public function search(Request $request): View{
+    public function search(SearchArticleRequest $request): View{
         $tri = $request->input('tri','pertinence');
 
         $articles = Article::forResearch($request->all(), $tri)
@@ -69,24 +64,14 @@ class ArticlesController extends Controller
 
     public function create(): View{
         $categories = Category::query()->orderBy('title')->get();
+        $quartiers = Quartier::cases();
 
-        return view('Articles.article_adding', compact('categories'));
+        return view('Articles.article_adding', compact('categories', 'quartiers'));
     }
 
     //Ajout d'une annonce
-    public function store(Request $request): RedirectResponse{
-        $validated = $request->validate([
-            'titre' => ['required', 'string', 'max:80'],
-            'description' => ['required', 'string', 'max:2000'],
-            'prix' => ['required', 'numeric', 'min:0', 'max:999999'],
-            'brand' => ['required', 'string', 'max:255'],
-            'negociation' => ['sometimes', 'boolean'],
-            'categorie' => ['required', Rule::exists('categories', 'id')],
-            'etat' => ['required', Rule::in(array_column(ArticleCondition::cases(), 'value'))],
-            'quartier' => ['required', Rule::in(array_keys(self::QUARTIERS))],
-            'disponibilite' => ['nullable', 'string', 'max:255'],
-            'certification' => ['accepted'],
-        ]);
+    public function store(StoreArticleRequest $request): RedirectResponse{
+        $validated = $request->validated();
 
         Article::create([
             'title'        => $validated['titre'],
@@ -96,7 +81,7 @@ class ArticlesController extends Controller
             'negotiable'   => $request->boolean('negociation'),
             'category_id'  => $validated['categorie'],
             'condition'    => $validated['etat'],
-            'location'     => self::QUARTIERS[$validated['quartier']],
+            'location'     => Quartier::from($validated['quartier'])->label(),
             'availability' => $validated['disponibilite'] ?? '',
             'seller_id'    => $request->user()->id,
             'status'       => 'available',
@@ -116,28 +101,17 @@ class ArticlesController extends Controller
 
         $conditions = ArticleCondition::cases();
 
-        $quartiers = self::QUARTIERS;
+        $quartiers = Quartier::cases();
 
-        $quartierSlug = array_search($article->location, self::QUARTIERS, true) ?: null;
+        $quartierSlug = collect(Quartier::cases())->first(fn ($q) => $q->label() === $article->location)?->value;
 
         return view('Articles.article_edit', compact('article', 'categories', 'conditions', 'quartiers', 'quartierSlug'));
     }
 
     // mettre à jour un article dans la BDD
-    public function update(Request $request, Article $article): RedirectResponse{
+    public function update(StoreArticleRequest $request, Article $article): RedirectResponse{
         Gate::authorize('update', $article);
-        $validated = $request->validate([
-            'titre' => ['required', 'string', 'max:80'],
-            'description' => ['required', 'string', 'max:2000'],
-            'prix' => ['required', 'numeric', 'min:0', 'max:999999'],
-            'brand' => ['required', 'string', 'max:255'],
-            'negociation' => ['sometimes', 'boolean'],
-            'categorie' => ['required', Rule::exists('categories', 'id')],
-            'etat' => ['required', Rule::in(array_column(ArticleCondition::cases(), 'value'))],
-            'quartier' => ['required', Rule::in(array_keys(self::QUARTIERS))],
-            'disponibilite' => ['nullable', 'string', 'max:255'],
-            'certification' => ['accepted'],
-        ]);
+        $validated = $request->validated();
 
         $article->update([
             'title' => $validated['titre'],
@@ -147,7 +121,7 @@ class ArticlesController extends Controller
             'negotiable' => $request->boolean('negociation'),
             'category_id' => $validated['categorie'],
             'condition' => $validated['etat'],
-            'location' => self::QUARTIERS[$validated['quartier']],
+            'location' => Quartier::from($validated['quartier'])->label(),
             'availability' => $validated['disponibilite'] ?? '',
         ]);
 
