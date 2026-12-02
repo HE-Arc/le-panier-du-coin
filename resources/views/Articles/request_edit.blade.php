@@ -30,16 +30,7 @@
 
     <!-- ============================ FORMULAIRE ============================ -->
     <section class="mx-auto max-w-3xl px-4 py-8">
-        @if ($errors->any())
-            <div class="mb-6 rounded-2xl border border-terracotta-200 bg-terracotta-50 p-4 text-sm text-terracotta-700" role="alert">
-                <ul class="list-inside list-disc space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
+        <x-form-errors />
         <form method="POST" action="{{ route('requests.update', $demande) }}" class="space-y-6">
             @csrf
             @method('PUT')

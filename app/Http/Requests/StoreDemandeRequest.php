@@ -30,4 +30,20 @@ class StoreDemandeRequest extends FormRequest
             'statut' => [Rule::requiredIf($isUpdate), Rule::enum(RequestStatus::class)],
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'titre' => 'titre',
+            'prix' => 'prix',
+            'brand' => 'marque',
+            'categorie' => 'catégorie',
+            'etat' => 'état',
+            'quartier' => 'quartier',
+            'disponibilite' => 'disponibilité',
+            'certification' => 'certification',
+            'photos' => 'photos',
+            'photos.*' => 'photo',
+        ];
+    }
 }

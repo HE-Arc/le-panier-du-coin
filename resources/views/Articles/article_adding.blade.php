@@ -29,6 +29,7 @@
     <section class="mx-auto max-w-3xl px-4 py-8">
         <!-- TODO: brancher ce formulaire sur une route POST + validation + stockage des photos quand la BDD sera prête. -->
         <!-- TODO: changer action en onsubmit pour du JS-->
+        <x-form-errors />
         <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
             <!-- ---------- Photos ---------- -->
@@ -46,12 +47,10 @@
                         Choisir des photos
                     </label>
                     <input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png" multiple class="sr-only">
-                    @error('photos') <p class="mt-2 text-xs text-red-600">{{ $message }}</p> @enderror
-                    @error('photos.*') <p class="mt-2 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
 
                 <div id="photos-preview" class="mt-4 grid grid-cols-4 gap-3" aria-live="polite"></div>
-                <p id="photos-error" class="mt-2 text-xs text-red-600" role="alert"></p>
+                <p id="photos-error" class="mt-2 text-xs text-terracotta-600" role="alert"></p>
                 <p class="mt-3 text-xs text-ink/55">
                     <span id="photos-count">0 / 4 photos</span> · Clique sur une photo pour la mettre en couverture.
                 </p>
