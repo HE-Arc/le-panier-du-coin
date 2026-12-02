@@ -8,6 +8,7 @@ use App\Http\Controllers\ManagementController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RequestsController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ConversationsController;
 
 //------------------------------------------- Routes pour element "statique" -------------------------------------------
 Route::get('/', [PageController::class, 'index'])
@@ -52,6 +53,18 @@ Route::get('/demandes/creer', [RequestsController::class, 'create'])
 Route::post('/demandes', [RequestsController::class, 'store'])
     ->middleware('auth')
     ->name('requests.store');
+Route::get('/demandes/{demande}/editer', [RequestsController::class, 'edit'])
+    ->middleware('auth')
+    ->whereUuid('demande')
+    ->name('requests.edit');
+Route::put('/demandes/{demande}', [RequestsController::class, 'update'])
+    ->middleware('auth')
+    ->whereUuid('demande')
+    ->name('requests.update');
+Route::delete('/demandes/{demande}', [RequestsController::class, 'destroy'])
+    ->middleware('auth')
+    ->whereUuid('demande')
+    ->name('requests.destroy');
 
 //-------------------------------------------- Routes pour les utilisateurs --------------------------------------------
 Route::get('/connexion', [AuthenticatedSessionController::class, 'create'])
@@ -80,3 +93,21 @@ Route::get('/tableau-de-bord/vendeur', [ManagementController::class, 'dashboardS
     ->name('dashboard.seller');
 Route::get('/profil-vendeur', [ManagementController::class, 'seller'])
     ->name('seller');
+
+//--------------------------------------- Routes pour la messagerie/conversation ---------------------------------------
+Route::get('/messages/{conversation}', [ConversationsController::class, 'show'])
+    ->middleware('auth')
+    ->whereUuid('conversation')
+    ->name('conversations.show');
+Route::post('/messages/{conversation}', [ConversationsController::class, 'reply'])
+    ->middleware('auth')
+    ->whereUuid('conversation')
+    ->name('conversations.reply');
+Route::post('/annonces/{article}/contacter', [ConversationsController::class, 'contact'])
+    ->middleware('auth')
+    ->whereUuid('article')
+    ->name('articles.contact');
+Route::post('/demandes/{demande}/contacter', [ConversationsController::class, 'contactRequest'])
+    ->middleware('auth')
+    ->whereUuid('demande')
+    ->name('requests.contact');

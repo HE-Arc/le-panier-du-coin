@@ -117,16 +117,26 @@
                             Modifier mon annonce
                         </a>
                     @endcan
-                    <!--
-                    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
-                        <button type="button" class="rounded-xl bg-terracotta-500 px-5 py-3 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
-                            Contacter le vendeur
-                        </button>
-                        <button type="button" class="rounded-xl border border-ink/15 bg-paper px-5 py-3 text-center text-sm font-semibold text-ink transition hover:border-ink/30">
-                            Ajouter aux favoris
-                        </button>
-                    </div>
-                    -->
+                    @if ($article->isContactable())
+                        <div class="mt-4">
+                            @auth
+                                @if (auth()->id() !== $article->seller_id)
+                                    <form method="POST" action="{{ route('articles.contact', $article) }}">
+                                        @csrf
+                                        <button type="submit"
+                                                class="w-full rounded-xl bg-terracotta-500 px-5 py-3 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                                            Contacter le vendeur
+                                        </button>
+                                    </form>
+                                @endif
+                            @else
+                                <a href="{{ route('login') }}"
+                                   class="block w-full rounded-xl bg-terracotta-500 px-5 py-3 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                                    Contacter le vendeur
+                                </a>
+                            @endauth
+                        </div>
+                    @endif
                 </div>
 
                 <!-- TODO: dans la Bdd avoir éventuellement un type de remise d'un articles? -->

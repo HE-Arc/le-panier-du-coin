@@ -96,9 +96,23 @@
                     <div class="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
                         <span class="rounded-full bg-sage-100 px-2.5 py-1 text-xs font-semibold text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</span>
                         <span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $demande->status->badgeClasses() }}">{{ $demande->status->label() }}</span>
-                        @if ($demande->status !== \App\Enums\RequestStatus::Fulfilled)
-                            <!-- TODO: doit rediriger vers la messagerie quand elle sera en place -->
-                            <!--<a href="{{ route('articles.create') }}" class="mt-1 text-sm font-semibold text-terracotta-600 hover:text-terracotta-700">Proposer cet objet <span aria-hidden="true">→</span></a>-->
+                        @if ($demande->isContactable())
+                            @auth
+                                @if (auth()->id() !== $demande->requester_id)
+                                    <form method="POST" action="{{ route('requests.contact', $demande) }}">
+                                        @csrf
+                                        <button type="submit"
+                                                class="mt-1 rounded-xl bg-terracotta-500 px-4 py-2.5 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                                            Prendre contact
+                                        </button>
+                                    </form>
+                                @endif
+                            @else
+                                <a href="{{ route('login') }}"
+                                   class="mt-1 rounded-xl bg-terracotta-500 px-4 py-2.5 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                                    Prendre contact
+                                </a>
+                            @endauth
                         @endif
                     </div>
                 </li>

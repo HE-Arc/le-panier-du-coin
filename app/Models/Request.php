@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable([
     'requester_id',
@@ -48,6 +50,13 @@ class Request extends Model
     // Récupération des réponses reçues
     public function answers(): HasMany{
         return $this->hasMany(Answer::class);
+
+    }
+
+    // Récupération de tous les messages échangés au sujet de la demande
+    public function messages(): HasManyThrough
+    {
+        return $this->hasManyThrough(Message::class, Conversation::class);
     }
 
     public function scopeFilter(Builder $query, array $filters): Builder{
@@ -87,5 +96,35 @@ class Request extends Model
             'statuses' => RequestStatus::cases(),
             'budgets' => [30, 50, 100, 150],
         ];
+    }
+
+    // Conversations ouvertes suite aux réponses à cette demande
+    public function conversations(): HasMany
+    {
+        return $this->hasMany(Conversation::class);
+    }
+
+    // La demande accepte-t-elle encore des réponses ?
+    public function isContactable(): bool
+    {
+        return $this->status !== RequestStatus::Fulfilled;
+    }
+
+// Retrouve ou crée la discussion entre un répondant et le demandeur
+    public function openConversationWith(User $responder): Conversation
+    {
+        $existing = $this->conversations()
+            ->whereHas('participants', fn ($q) => $q->whereKey($responder->id))
+            ->first();
+
+        return $existing ?? DB::transaction(function () use ($responder) {
+            $conversation = $this->conversations()->create();
+            $conversation->participants()->attach([
+                $responder->id,
+                $this->requester_id,
+            ]);
+
+            return $conversation;
+        });
     }
 }
