@@ -12,7 +12,7 @@ class PageRoutesTest extends TestCase
     public function test_page_is_reachable(string $path): void
     {
         // Certaines pages exigent une session authentifiée.
-        if (in_array($path, ['/tableau-de-bord', '/tableau-de-bord/vendeur', '/annonces/creer'], true)) {
+        if (in_array($path, ['/tableau-de-bord', '/tableau-de-bord/vendeur', '/annonces/creer', '/demandes/creer'], true)) {
             $this->actingAs(User::factory()->create());
         }
 
