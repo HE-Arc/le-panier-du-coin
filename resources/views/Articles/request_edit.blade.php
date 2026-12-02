@@ -101,8 +101,8 @@
                     <label for="quartier" class="font-display text-lg font-semibold text-ink">Quartier de remise</label>
                     <select id="quartier" name="quartier" required class="{{ $champ }}">
                         <option value="">Choisis un quartier…</option>
-                        @foreach ($quartiers as $slug => $label)
-                            <option value="{{ $slug }}" @selected(old('quartier', $quartierSlug) === $slug)>{{ $label }}</option>
+                        @foreach ($quartiers as $quartier)
+                            <option value="{{ $quartier->value }}" @selected(old('quartier', $quartierSlug) === $quartier->value)>{{ $quartier->label() }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -118,6 +118,7 @@
         </form>
 
         <!-- ---------- Suppression ---------- -->
+        @can('delete', $demande)
         <form method="POST" action="{{ route('requests.destroy', $demande) }}"
               onsubmit="return confirm('Supprimer définitivement cette demande ?')"
               class="mt-8 flex flex-col gap-3 rounded-2xl border border-terracotta-200 bg-terracotta-50 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -131,5 +132,6 @@
                 Supprimer
             </button>
         </form>
+        @endcan
     </section>
 @endsection

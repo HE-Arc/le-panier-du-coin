@@ -24,7 +24,7 @@ class SearchArticleRequest extends FormRequest
             "prix_max" => ["nullable", "numeric", "min:0"],
             "quartier" => ["nullable", "string"],
             "etat" => ["nullable", "array"],
-            "etat.*" => ["string", Rule::in(array_column(ArticleCondition::cases(), "value"))],
+            "etat.*" => [Rule::enum(ArticleCondition::class)],
             "tri" => ["nullable", "in:pertinence,prix"],
         ];
     }

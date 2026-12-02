@@ -84,6 +84,7 @@ class Request extends Model
     // Scope réutilisable : liste des demandes filtrées, avec le nombre de réponses, triées par date de dépôt
     public function scopeForListing(Builder $query, array $filters = []): Builder{
         return $query->withCount('answers')
+            ->whereNotNull('published_at')
             ->filter($filters)
             ->latest('published_at')
             ->latest();

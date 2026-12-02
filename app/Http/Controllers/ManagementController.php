@@ -71,9 +71,6 @@ class ManagementController extends Controller
 
 
         return view('Management.dashboard.seller', compact('articles', 'activeArticlesCount', 'viewCounterMonthly', 'averageRating', 'incoming', 'unreadIncomingCount'));
-
-
-        return view('Management.dashboard.seller', compact('articles', 'activeArticlesCount', 'viewCounterMonthly', 'averageRating'));
     }
 
     public function resetpwd(): View{

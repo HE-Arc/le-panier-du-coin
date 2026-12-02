@@ -114,7 +114,7 @@ class ArticlesController extends Controller
 
         $quartiers = Quartier::cases();
 
-        $quartierSlug = collect(Quartier::cases())->first(fn ($q) => $q->label() === $article->location)?->value;
+        $quartierSlug = Quartier::tryFromLabel($article->location)?->value;
 
         $existingPictures = $article->pictures()
                             ->orderByDesc('is_primary')

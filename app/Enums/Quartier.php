@@ -18,4 +18,15 @@ enum Quartier: string
             self::RueDesEcoles => 'Rue des Écoles',
         };
     }
+
+    public static function tryFromLabel(?string $label): ?self
+    {
+        return match ($label) {
+            'Centre-ville' => self::CentreVille,
+            'Quartier des Tilleuls' => self::Tilleuls,
+            'Faubourg Nord' => self::FaubourgNord,
+            'Rue des Écoles' => self::RueDesEcoles,
+            default => null,
+        };
+    }
 }
