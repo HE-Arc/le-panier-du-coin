@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArticlesController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
@@ -79,7 +80,7 @@ Route::post('/inscription', [RegisteredUserController::class, 'store'])
 Route::post('/deconnexion', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
-Route::get('/mot-de-passe-oublie', [ManagementController::class, 'resetpwd'])
+Route::get('/mot-de-passe-oublie', [ForgotPasswordController::class, 'create'])
     ->name('password.request');
 Route::delete('/compte', [ProfileController::class, 'destroy'])
     ->middleware('auth')
