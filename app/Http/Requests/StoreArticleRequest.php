@@ -17,6 +17,11 @@ class StoreArticleRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'photos' => ['nullable', 'array', 'max:4'],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png', 'max:5120'],
+            'remove_photos' => ['nullable', 'array'],
+            'remove_photos.*' => ['uuid'],
+            'cover' => ['nullable', 'string', 'max:64'],
             'titre' => ['required', 'string', 'max:80'],
             'description' => ['required', 'string', 'max:2000'],
             'prix' => ['required', 'numeric', 'min:0', 'max:999999'],

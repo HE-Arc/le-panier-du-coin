@@ -36,7 +36,7 @@
                 <legend class="px-1 font-display text-lg font-semibold text-ink">Photos de l'objet</legend>
 
 
-                <div class="mt-3 rounded-2xl border-2 border-dashed border-ink/20 bg-cream px-5 py-8 text-center">
+                <div id="photos-dropzone" class="mt-3 rounded-2xl border-2 border-dashed border-ink/20 bg-cream px-5 py-8 text-center">
                     <span class="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-terracotta-100 text-terracotta-600" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M12 16V5m0 0L8 9m4-4 4 4"/><path d="M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"/></svg>
                     </span>
@@ -45,25 +45,16 @@
                     <label for="photos" class="mt-4 inline-block cursor-pointer rounded-xl border border-ink/15 bg-paper px-4 py-2 text-sm font-semibold text-ink transition hover:border-terracotta-300 hover:text-terracotta-600">
                         Choisir des photos
                     </label>
-                    <input id="photos" name="photos[]" type="file" accept="image/*" multiple class="sr-only">
+                    <input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png" multiple class="sr-only">
+                    @error('photos') <p class="mt-2 text-xs text-red-600">{{ $message }}</p> @enderror
+                    @error('photos.*') <p class="mt-2 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
 
-                <div class="mt-4 grid grid-cols-4 gap-3">
-                    <figure class="overflow-hidden rounded-xl border border-terracotta-300">
-                        <span class="grid aspect-square place-items-center bg-sage-100 text-2xl" aria-hidden="true">🚲</span>
-                        <figcaption class="bg-terracotta-50 px-2 py-1.5 text-center text-[10px] font-semibold text-terracotta-700">Couverture</figcaption>
-                    </figure>
-                    <div class="grid aspect-square place-items-center rounded-xl border border-dashed border-ink/20 bg-cream text-ink/35" aria-hidden="true">
-                        <span class="text-xl">+</span>
-                    </div>
-                    <div class="grid aspect-square place-items-center rounded-xl border border-dashed border-ink/20 bg-cream text-ink/35" aria-hidden="true">
-                        <span class="text-xl">+</span>
-                    </div>
-                    <div class="grid aspect-square place-items-center rounded-xl border border-dashed border-ink/20 bg-cream text-ink/35" aria-hidden="true">
-                        <span class="text-xl">+</span>
-                    </div>
-                </div>
-                <p class="mt-3 text-xs text-ink/55">Première photo = photo de couverture.</p>
+                <div id="photos-preview" class="mt-4 grid grid-cols-4 gap-3" aria-live="polite"></div>
+                <p id="photos-error" class="mt-2 text-xs text-red-600" role="alert"></p>
+                <p class="mt-3 text-xs text-ink/55">
+                    <span id="photos-count">0 / 4 photos</span> · Clique sur une photo pour la mettre en couverture.
+                </p>
             </fieldset>
 
             <!-- ---------- Titre + description ---------- -->
@@ -193,4 +184,8 @@
             </div>
         </form>
     </section>
+<!-- SCRIPTS -->
+@push('scripts')
+    <script src="{{asset('assets/articles-photos.js')}}"></script>
+@endpush
 @endsection

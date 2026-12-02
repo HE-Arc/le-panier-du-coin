@@ -112,7 +112,7 @@ class Article extends Model
     // Scope réutilisable : requête de recherche (filtres + tri).
     public function scopeForResearch(Builder $query, array $filters = [], string $sort = 'pertinence'): Builder
     {
-        $query->with(['category', 'seller'])
+        $query->with(['category', 'seller', 'primaryPicture'])
             ->where('status', 'available')
             ->filter($filters);
 

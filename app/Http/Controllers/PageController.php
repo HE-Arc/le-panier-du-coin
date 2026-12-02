@@ -32,12 +32,12 @@ class PageController extends Controller
             ->whereNotNull('published_at')
             ->count();
 
-        // récupération des 3 derniers articles
+        // récupération des 5 derniers articles
         $newArticles = Article::query()
-            ->with(['category', 'seller'])
+            ->with(['category', 'seller', 'primaryPicture'])
             ->where('status', 'available')
             ->latest('published_at')
-            ->take(3)
+            ->take(5)
             ->get();
 
         // récupération des 3 dernières demandes ouvertes
