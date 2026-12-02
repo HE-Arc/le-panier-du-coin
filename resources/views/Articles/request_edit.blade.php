@@ -118,6 +118,7 @@
         </form>
 
         <!-- ---------- Suppression ---------- -->
+        @can('delete', $demande)
         <form method="POST" action="{{ route('requests.destroy', $demande) }}"
               onsubmit="return confirm('Supprimer définitivement cette demande ?')"
               class="mt-8 flex flex-col gap-3 rounded-2xl border border-terracotta-200 bg-terracotta-50 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -131,5 +132,6 @@
                 Supprimer
             </button>
         </form>
+        @endcan
     </section>
 @endsection
