@@ -27,8 +27,6 @@
 
     <!-- ============================ FORMULAIRE ============================ -->
     <section class="mx-auto max-w-3xl px-4 py-8">
-        <!-- TODO: brancher ce formulaire sur une route POST + validation + stockage des photos quand la BDD sera prête. -->
-        <!-- TODO: changer action en onsubmit pour du JS-->
         <x-form-errors />
         <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
@@ -60,7 +58,7 @@
             <div class="rounded-2xl border border-ink/10 bg-paper p-5 shadow-soft sm:p-6">
                 <div>
                     <label for="titre" class="font-display text-lg font-semibold text-ink">Titre de l'annonce</label>
-                    <input id="titre" name="titre" type="text" required maxlength="80" value="Vélo de ville — 3 vitesses"
+                    <input id="titre" name="titre" type="text" required maxlength="80" value="{{ old('titre') }}"
                            placeholder="Ex. Vélo de ville — 3 vitesses"
                            class="mt-3 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
                 </div>
@@ -69,13 +67,13 @@
                     <label for="description" class="font-display text-lg font-semibold text-ink">Description</label>
                     <textarea id="description" name="description" required rows="6"
                               placeholder="Décris l'état, la marque, ce qui est fourni…"
-                              class="mt-3 w-full resize-y rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200"></textarea>
+                              class="mt-3 w-full resize-y rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">{{ old('description') }}</textarea>
                     <p class="mt-1.5 text-xs text-ink/50">Plus la description est précise, plus les acheteurs te contactent en confiance.</p>
                 </div>
 
                 <div class="mt-5">
                     <label for="brand" class="font-display text-lg font-semibold text-ink">Marque</label>
-                    <input id="brand" name="brand" type="text" required maxlength="255"
+                    <input id="brand" name="brand" type="text" value="{{ old('brand') }}" required maxlength="255"
                            placeholder="Ex. Peugeot, Decathlon, Artisanal…"
                            class="mt-3 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
                 </div>
@@ -87,7 +85,7 @@
                     <div class="min-w-[10rem] flex-1">
                         <label for="prix" class="font-display text-lg font-semibold text-ink">Prix</label>
                         <div class="mt-3 flex items-stretch">
-                            <input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" value="45"
+                            <input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" value="{{ old('prix') }}"
                                    placeholder="0"
                                    class="w-full rounded-l-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
                             <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>
@@ -96,7 +94,7 @@
 
                     <label class="flex items-center gap-2.5 pb-3 text-sm text-ink/75">
                         <input type="checkbox" name="negociation" value="1" class="h-4 w-4 rounded border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
-                        Prix à la négociation
+                        Prix à la négociation @checked(old('negociation'))
                     </label>
                 </div>
             </div>
@@ -116,26 +114,14 @@
                 <fieldset class="mt-5">
                     <legend class="font-display text-lg font-semibold text-ink">État</legend>
                     <div class="mt-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-6">
-                        <label class="flex items-center gap-2.5 text-sm text-ink/75">
-                            <input type="radio" name="etat" value="new" class="h-4 w-4 border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
-                            Neuf
-                        </label>
-                        <label class="flex items-center gap-2.5 text-sm text-ink/75">
-                            <input type="radio" name="etat" value="like_new" checked class="h-4 w-4 border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
-                            Comme neuf
-                        </label>
-                        <label class="flex items-center gap-2.5 text-sm text-ink/75">
-                            <input type="radio" name="etat" value="good" class="h-4 w-4 border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
-                            Bon état
-                        </label>
-                        <label class="flex items-center gap-2.5 text-sm text-ink/75">
-                            <input type="radio" name="etat" value="fair" class="h-4 w-4 border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
-                            État correct
-                        </label>
-                        <label class="flex items-center gap-2.5 text-sm text-ink/75">
-                            <input type="radio" name="etat" value="not_working" class="h-4 w-4 border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
-                            Ne fonctionne pas
-                        </label>
+                        @foreach ($conditions as $condition)
+                            <label class="flex items-center gap-2.5 text-sm text-ink/75">
+                                <input type="radio" name="etat" value="{{ $condition->value }}"
+                                    @checked(old('etat', 'like_new') === $condition->value)
+                                    class="h-4 w-4 border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
+                                {{ $condition->label() }}
+                            </label>
+                        @endforeach
                     </div>
                 </fieldset>
             </div>
@@ -154,7 +140,7 @@
 
                 <div class="mt-5">
                     <label for="disponibilite" class="font-display text-lg font-semibold text-ink">Disponibilité pour la remise</label>
-                    <input id="disponibilite" name="disponibilite" type="text"
+                    <input id="disponibilite" name="disponibilite" value="{{ old('disponibilite') }}" type="text"
                            placeholder="Ex. en semaine après 18 h"
                            class="mt-3 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
                 </div>
