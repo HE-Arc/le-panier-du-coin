@@ -23,8 +23,8 @@ class StoreArticleRequest extends FormRequest
             'brand' => ['required', 'string', 'max:255'],
             'negociation' => ['sometimes', 'boolean'],
             'categorie' => ['required', Rule::exists('categories', 'id')],
-            'etat' => ['required', Rule::in(array_column(ArticleCondition::cases(), 'value'))],
-            'quartier' => ['required', Rule::in(array_column(Quartier::cases(), 'value'))],
+            'etat' => ['required', Rule::enum(ArticleCondition::class)],
+            'quartier' => ['required', Rule::enum(Quartier::class)],
             'disponibilite' => ['nullable', 'string', 'max:255'],
             'certification' => ['accepted'],
         ];
