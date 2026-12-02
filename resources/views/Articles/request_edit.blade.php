@@ -101,8 +101,8 @@
                     <label for="quartier" class="font-display text-lg font-semibold text-ink">Quartier de remise</label>
                     <select id="quartier" name="quartier" required class="{{ $champ }}">
                         <option value="">Choisis un quartier…</option>
-                        @foreach ($quartiers as $slug => $label)
-                            <option value="{{ $slug }}" @selected(old('quartier', $quartierSlug) === $slug)>{{ $label }}</option>
+                        @foreach ($quartiers as $quartier)
+                            <option value="{{ $quartier->value }}" @selected(old('quartier', $quartierSlug) === $quartier->value)>{{ $quartier->label() }}</option>
                         @endforeach
                     </select>
                 </div>

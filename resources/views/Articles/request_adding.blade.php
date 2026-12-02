@@ -102,8 +102,8 @@
                         <select id="quartier" name="quartier" required
                                 class="mt-2 w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink/80 focus:border-terracotta-400 focus:ring-terracotta-400">
                             <option value="">Choisir un quartier</option>
-                            @foreach ($quartiers as $slug => $label)
-                                <option value="{{ $slug }}" @selected(old('quartier', $quartierParDefaut) === $slug)>{{ $label }}</option>
+                            @foreach ($quartiers as $quartier)
+                                <option value="{{ $quartier->value }}" @selected(old('quartier', $quartierParDefaut) === $quartier->value)>{{ $quartier->label() }}</option>
                             @endforeach
                         </select>
                         <p class="mt-1.5 text-xs text-ink/55">Le quartier dans lequel tu peux récupérer l'objet.</p>

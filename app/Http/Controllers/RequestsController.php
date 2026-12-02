@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Quartier;
 use App\Enums\RequestStatus;
 use App\Models\Answer;
 use App\Models\Category;
@@ -37,9 +38,8 @@ class RequestsController extends Controller
     {
         return view('Articles.request_adding', [
             'categories' => Category::query()->orderBy('title')->get(),
-            'quartiers' => ArticlesController::QUARTIERS,
-            'quartierParDefaut' => array_search(auth()->user()?->neighborhood,
-                ArticlesController::QUARTIERS, true) ?: null,
+            'quartiers' => Quartier::cases(),
+            'quartierParDefaut' => Quartier::tryFromLabel(auth()->user()?->neighborhood)?->value,
         ]);
     }
 
@@ -64,8 +64,8 @@ class RequestsController extends Controller
             'demande' => $demande,
             'categories' => Category::query()->orderBy('title')->get(),
             'statuses' => RequestStatus::cases(),
-            'quartiers' => ArticlesController::QUARTIERS,
-            'quartierSlug' => array_search($demande->location, ArticlesController::QUARTIERS, true) ?: null,
+            'quartiers' => Quartier::cases(),
+            'quartierSlug' => Quartier::tryFromLabel($demande->location)?->value,
         ]);
     }
 
@@ -102,7 +102,7 @@ class RequestsController extends Controller
             'categorie' => ['required', Rule::exists('categories', 'id')],
             // À la création, la date ne peut pas être passée (en modification, on garde la date existante possible)
             'date' => $withStatus ? ['required', 'date'] : ['required', 'date', 'after_or_equal:today'],
-            'quartier' => ['required', Rule::in(array_keys(ArticlesController::QUARTIERS))],
+            'quartier' => ['required', Rule::enum(Quartier::class)],
             'statut' => [Rule::requiredIf($withStatus), Rule::enum(RequestStatus::class)],
         ]);
 
@@ -112,7 +112,7 @@ class RequestsController extends Controller
             'budget' => $validated['budget'],
             'category_id' => $validated['categorie'],
             'target_date' => $validated['date'],
-            'location' => ArticlesController::QUARTIERS[$validated['quartier']],
+            'location' => Quartier::from($validated['quartier'])->label(),
             'status' => $withStatus ? $validated['statut'] : null,
         ], fn ($value) => $value !== null);
     }
