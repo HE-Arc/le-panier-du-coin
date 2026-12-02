@@ -151,7 +151,12 @@
                     @forelse ($articles as $article)
                         <a href="{{ route('articles.show', $article) }}"
                            class="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
-                            <div class="relative grid aspect-[4/3] place-items-center text-5xl" aria-hidden="true">
+                            <div class="relative aspect-[4/3] overflow-hidden bg-sage-100">
+                                @if ($article->primaryPicture)
+                                    <img src="{{ asset('storage/' . $article->primaryPicture->image_path) }}"
+                                         alt="{{ $article->title }}"
+                                         class="h-full w-full object-cover">
+                                @endif
                                 <span class="absolute left-3 top-3 rounded-full bg-paper/90 px-2.5 py-1 text-[11px] font-semibold text-ink/70">
                                     {{ $article->category?->title }}
                                 </span>
