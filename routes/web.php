@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\ArticlesController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\ManagementController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SellerProfileController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RequestsController;
 use Illuminate\Support\Facades\Route;
@@ -78,20 +80,20 @@ Route::post('/inscription', [RegisteredUserController::class, 'store'])
 Route::post('/deconnexion', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
-Route::get('/mot-de-passe-oublie', [ManagementController::class, 'resetpwd'])
+Route::get('/mot-de-passe-oublie', [ForgotPasswordController::class, 'create'])
     ->name('password.request');
 Route::delete('/compte', [ProfileController::class, 'destroy'])
     ->middleware('auth')
     ->name('profile.destroy');
 
 //----------------------------------------- Routes pour la gestion utilisateur -----------------------------------------
-Route::get('/tableau-de-bord', [ManagementController::class, 'dashboardBuyer'])
+Route::get('/tableau-de-bord', [DashboardController::class, 'buyer'])
     ->middleware('auth')
     ->name('dashboard.buyer');
-Route::get('/tableau-de-bord/vendeur', [ManagementController::class, 'dashboardSeller'])
+Route::get('/tableau-de-bord/vendeur', [DashboardController::class, 'seller'])
     ->middleware('auth')
     ->name('dashboard.seller');
-Route::get('/profil-vendeur', [ManagementController::class, 'seller'])
+Route::get('/profil-vendeur', [SellerProfileController::class, 'show'])
     ->name('seller');
 
 //--------------------------------------- Routes pour la messagerie/conversation ---------------------------------------

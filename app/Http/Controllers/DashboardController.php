@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Article;
+use App\Enums\ArticleStatus;
 use App\Models\ArticleView;
 use App\Models\Conversation;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-class ManagementController extends Controller
+class DashboardController extends Controller
 {
-    public function dashboardBuyer(Request $request): View{
+    public function buyer(Request $request): View
+    {
         $user = $request->user();
 
         // Achats en cours : conversations directes sur une annonce
@@ -42,9 +43,8 @@ class ManagementController extends Controller
         ));
     }
 
-    public function dashboardSeller(Request $request): View
+    public function seller(Request $request): View
     {
-
         $articles = $request->user()
             ->articles()
             ->with(['conversations' => fn($q) => $q->withCount('messages')])
@@ -54,7 +54,7 @@ class ManagementController extends Controller
 
         // Annonces actives du vendeur (les autres statuts ne comptent pas)
         $activeArticlesCount = $articles
-            ->where('status', \App\Enums\ArticleStatus::Available)
+            ->where('status', ArticleStatus::Available)
             ->count();
 
         // Vues du mois courant sur l'ensemble des annonces du vendeur
@@ -69,15 +69,6 @@ class ManagementController extends Controller
         $incoming = Conversation::salesOf($request->user())->get();
         $unreadIncomingCount = $incoming->sum('unread_count');
 
-
         return view('Management.dashboard.seller', compact('articles', 'activeArticlesCount', 'viewCounterMonthly', 'averageRating', 'incoming', 'unreadIncomingCount'));
-    }
-
-    public function resetpwd(): View{
-        return view('Management.resetpwd');
-    }
-
-    public function seller(): View{
-        return view('Management.seller_profil');
     }
 }
