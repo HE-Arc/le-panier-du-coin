@@ -4,6 +4,7 @@ use App\Http\Controllers\ArticlesController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ManagementController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RequestsController;
@@ -85,10 +86,10 @@ Route::delete('/compte', [ProfileController::class, 'destroy'])
     ->name('profile.destroy');
 
 //----------------------------------------- Routes pour la gestion utilisateur -----------------------------------------
-Route::get('/tableau-de-bord', [ManagementController::class, 'dashboardBuyer'])
+Route::get('/tableau-de-bord', [DashboardController::class, 'buyer'])
     ->middleware('auth')
     ->name('dashboard.buyer');
-Route::get('/tableau-de-bord/vendeur', [ManagementController::class, 'dashboardSeller'])
+Route::get('/tableau-de-bord/vendeur', [DashboardController::class, 'seller'])
     ->middleware('auth')
     ->name('dashboard.seller');
 Route::get('/profil-vendeur', [ManagementController::class, 'seller'])
