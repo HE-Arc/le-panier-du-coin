@@ -6,7 +6,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ManagementController;
+use App\Http\Controllers\SellerProfileController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RequestsController;
 use Illuminate\Support\Facades\Route;
@@ -93,7 +93,7 @@ Route::get('/tableau-de-bord', [DashboardController::class, 'buyer'])
 Route::get('/tableau-de-bord/vendeur', [DashboardController::class, 'seller'])
     ->middleware('auth')
     ->name('dashboard.seller');
-Route::get('/profil-vendeur', [ManagementController::class, 'seller'])
+Route::get('/profil-vendeur', [SellerProfileController::class, 'show'])
     ->name('seller');
 
 //--------------------------------------- Routes pour la messagerie/conversation ---------------------------------------

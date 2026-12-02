@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\View\View;
 
-class ManagementController extends Controller
+class SellerProfileController extends Controller
 {
-    public function seller(): View
+    public function show(): View
     {
         return view('Management.seller_profil');
     }
