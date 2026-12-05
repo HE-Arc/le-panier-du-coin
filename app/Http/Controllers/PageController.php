@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Category;
-use App\Models\Request;
+use App\Models\ItemRequest;
 use App\Models\Review;
 use Illuminate\View\View;
 
@@ -27,7 +27,7 @@ class PageController extends Controller
             ->count();
 
         // récupération des demandes ouverts (publiées)
-        $nbRequests = Request::query()
+        $nbRequests = ItemRequest::query()
             ->where('status', 'open')
             ->whereNotNull('published_at')
             ->count();
@@ -41,7 +41,7 @@ class PageController extends Controller
             ->get();
 
         // récupération des 3 dernières demandes ouvertes
-        $selectionRequests = Request::query()
+        $selectionRequests = ItemRequest::query()
             ->with(['category'])
             ->withCount('answers')
             ->where('status', 'open')

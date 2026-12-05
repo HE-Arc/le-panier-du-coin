@@ -7,7 +7,7 @@ use App\Models\Conversation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use App\Models\Request as Demande;
+use App\Models\ItemRequest;
 
 class ConversationsController extends Controller
 {
@@ -61,7 +61,7 @@ class ConversationsController extends Controller
     }
 
     // Bouton "Prendre contact" sur une demande : ouvre discussion avec le demandeur
-    public function contactRequest(Request $request, Demande $demande): RedirectResponse
+    public function contactRequest(Request $request, ItemRequest $demande): RedirectResponse
     {
         abort_if($request->user()->id === $demande->requester_id, 403);
         abort_unless($demande->isContactable(), 404);
