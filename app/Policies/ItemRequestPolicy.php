@@ -2,17 +2,17 @@
 
 namespace App\Policies;
 
-use App\Models\Request as Demande;
+use App\Models\ItemRequest;
 use App\Models\User;
 
-class RequestPolicy
+class ItemRequestPolicy
 {
-    public function update(User $user, Demande $demande): bool
+    public function update(User $user, ItemRequest $demande): bool
     {
         return $user->id === $demande->requester_id;
     }
 
-    public function delete(User $user, Demande $demande): bool
+    public function delete(User $user, ItemRequest $demande): bool
     {
         return $user->id === $demande->requester_id;
     }

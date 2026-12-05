@@ -7,7 +7,7 @@ use App\Enums\RequestStatus;
 use App\Http\Requests\StoreDemandeRequest;
 use App\Models\Answer;
 use App\Models\Category;
-use App\Models\Request as Demande;
+use App\Models\ItemRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -25,13 +25,13 @@ class RequestsController extends Controller
         // "Charger plus" augmente le nombre de demandes affichées (plafonné)
         $nombre = min(max((int) $request->input('nombre', self::PAR_PAGE), self::PAR_PAGE), 120);
 
-        $demandes = Demande::forListing($filters)->paginate($nombre)->withQueryString();
+        $demandes = ItemRequest::forListing($filters)->paginate($nombre)->withQueryString();
 
         return view('Articles.request_list', [
             'demandes' => $demandes,
             'statutsActifs' => (array) $filters['statut'],
             'nombreSuivant' => $nombre + self::PAR_PAGE,
-            ...Demande::listingMeta(),
+            ...ItemRequest::listingMeta(),
         ]);
     }
 
@@ -60,11 +60,11 @@ class RequestsController extends Controller
 
         return redirect()
             ->route('dashboard.buyer')
-            ->with('success', 'Demande publiée.');
+            ->with('success', 'ItemRequest publiée.');
     }
 
     // Page "Gérer" : formulaire de modification d'une demande
-    public function edit(Request $request, Demande $demande): View
+    public function edit(Request $request, ItemRequest $demande): View
     {
         Gate::authorize('update', $demande);
 
@@ -78,7 +78,7 @@ class RequestsController extends Controller
     }
 
     // Mise à jour d'une demande
-    public function update(StoreDemandeRequest $request, Demande $demande): RedirectResponse
+    public function update(StoreDemandeRequest $request, ItemRequest $demande): RedirectResponse
     {
         Gate::authorize('update', $demande);
         $validated = $request->validated();
@@ -95,18 +95,18 @@ class RequestsController extends Controller
 
         return redirect()
             ->route('dashboard.buyer')
-            ->with('success', 'Demande mise à jour.');
+            ->with('success', 'ItemRequest mise à jour.');
     }
 
     // Suppression d'une demande
-    public function destroy(Request $request, Demande $demande): RedirectResponse
+    public function destroy(Request $request, ItemRequest $demande): RedirectResponse
     {
         Gate::authorize('delete', $demande);
         $demande->delete();
 
         return redirect()
             ->route('dashboard.buyer')
-            ->with('success', 'Demande supprimée.');
+            ->with('success', 'ItemRequest supprimée.');
     }
 
 

@@ -51,6 +51,6 @@ class User extends Authenticatable
     // Récupération des demandes déposées par cet utilisateur
     public function requests(): HasMany
     {
-        return $this->hasMany(Request::class, 'requester_id');
+        return $this->hasMany(ItemRequest::class, 'requester_id');
     }
 }
