@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Quartier;
 use App\Enums\RequestStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -93,7 +94,7 @@ class Request extends Model
     // Métadonnées pour les filtres de la page
     public static function listingMeta(): array{
         return [
-            'locations' => static::query()->distinct()->orderBy('location')->pluck('location'),
+            'locations' => collect(Quartier::cases())->map->label()->values(),
             'statuses' => RequestStatus::cases(),
             'budgets' => [30, 50, 100, 150],
         ];

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ArticleCondition;
 use App\Enums\ArticleStatus;
+use App\Enums\Quartier;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -135,11 +136,7 @@ class Article extends Model
             ->filter(fn ($category) => $category->articles_count > 0)
             ->values();
 
-        $locations = static::query()
-            ->where('status', 'available')
-            ->distinct()
-            ->orderBy('location')
-            ->pluck('location');
+        $locations = collect(Quartier::cases())->map->label()->values();
 
         $priceRanges = static::query()
             ->where('status', 'available')
