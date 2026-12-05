@@ -11,17 +11,17 @@
             </p>
 
             <!-- Barre d'actions -->
-            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <form action="{{ route('requests.index') }}" method="get" class="flex flex-1 flex-col gap-2 rounded-2xl border border-ink/10 bg-paper p-2 shadow-soft sm:flex-row sm:items-center sm:rounded-full">
+            <div class="mt-7 flex flex-col gap-3 lg:flex-row lg:items-center">
+                <form action="{{ route('requests.index') }}" method="get" class="flex min-w-0 flex-1 flex-col gap-2 rounded-2xl border border-ink/10 bg-paper p-2 shadow-soft sm:flex-row sm:items-center sm:rounded-full">
                     @foreach ($statutsActifs as $statut)
                         <input type="hidden" name="statut[]" value="{{ $statut }}">
                     @endforeach
                     <input type="hidden" name="budget" value="{{ request('budget') }}">
                     <label for="q" class="sr-only">Rechercher une demande</label>
                     <input id="q" name="q" type="search" placeholder="Poussette, vélo, livres…" value="{{ request('q') }}"
-                           class="w-full rounded-xl border-0 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:ring-0 sm:flex-1">
+                           class="w-full min-w-0 rounded-xl border-0 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:ring-0 sm:flex-1">
                     <label for="quartier" class="sr-only">Quartier</label>
-                    <select id="quartier" name="quartier" class="rounded-xl border-0 bg-cream px-3 py-3 text-sm text-ink/80 focus:ring-0">
+                    <select id="quartier" name="quartier" class="w-full min-w-0 max-w-full rounded-xl border-0 bg-cream px-3 py-3 text-sm text-ink/80 focus:ring-0 sm:w-auto">
                         <option value="">Tous les quartiers</option>
                         @foreach ($locations as $location)
                             <option value="{{ $location }}" @selected(request('quartier') === $location)>{{ $location }}</option>
@@ -54,9 +54,9 @@
                     </div>
                 </fieldset>
 
-                <div class="lg:w-56">
+                <div class="min-w-0 lg:w-56">
                     <label for="budget" class="block text-xs font-bold uppercase tracking-[0.12em] text-ink/50">Budget maximum</label>
-                    <select id="budget" name="budget" class="mt-2 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2.5 text-sm text-ink/80 focus:border-terracotta-400 focus:ring-terracotta-400">
+                    <select id="budget" name="budget" class="mt-2 w-full min-w-0 rounded-xl border border-ink/15 bg-cream px-3 py-2.5 text-sm text-ink/80 focus:border-terracotta-400 focus:ring-terracotta-400">
                         <option value="">Peu importe</option>
                         @foreach ($budgets as $budget)
                             <option value="{{ $budget }}" @selected((string) request('budget') === (string) $budget)>Moins de {{ $budget }} €</option>

@@ -39,7 +39,7 @@
 
     <div class="{{ $showHelp ? 'mt-4 ' : '' }}grid gap-5 sm:grid-cols-2">
         <x-ui.field for="budget" label="Budget maximum" :hint="$hintBudget" :size="$labelSize">
-            <div class="{{ $inputMargin }} flex items-stretch">
+            <div class="{{ $inputMargin }} flex min-w-0 items-stretch">
                 <x-ui.input id="budget" name="budget" type="number" inputmode="numeric" min="0" step="1" required
                     rounded="l"
                     :value="old('budget', $itemRequest ? (float) $itemRequest->budget : null)"

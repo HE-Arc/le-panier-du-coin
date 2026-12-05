@@ -6,7 +6,7 @@
         : 'font-display text-lg font-semibold text-ink';
 @endphp
 
-<div {{ $attributes }}>
+<div {{ $attributes->merge(['class' => 'min-w-0']) }}>
     <label for="{{ $for }}" class="{{ $labelClasses }}">{{ $label }}</label>
 
     {{ $slot }}

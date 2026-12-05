@@ -48,9 +48,9 @@
 <!-- ---------- Prix ---------- -->
 <x-ui.card>
     <div class="flex flex-wrap items-end justify-between gap-4">
-        <div class="min-w-[10rem] flex-1">
+        <div class="min-w-0 flex-1 sm:min-w-[10rem]">
             <x-ui.field for="prix" label="Prix">
-                <div class="mt-3 flex items-stretch">
+                <div class="mt-3 flex min-w-0 items-stretch">
                     <x-ui.input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" :required="$article !== null" value="{{ old('prix', $article ? (float) $article->price : 45) }}"
                                 placeholder="0" rounded="l" />
                     <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>

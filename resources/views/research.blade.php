@@ -73,19 +73,19 @@
                     <fieldset>
                         <legend class="text-xs font-bold uppercase tracking-[0.12em] text-ink/50">Prix (€)</legend>
                         <div class="mt-3 grid grid-cols-2 gap-3">
-                            <div>
+                            <div class="min-w-0">
                                 <label for="prix-min" class="block text-sm text-ink/70">Min.</label>
                                 <input id="prix-min" name="prix_min" type="number" inputmode="numeric" min="0"
                                        value="{{ request('prix_min') }}"
                                        placeholder="{{ $priceRanges?->min_price !== null ? (int) $priceRanges->min_price : 0 }}"
-                                       class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
+                                       class="mt-1 w-full min-w-0 rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
                             </div>
-                            <div>
+                            <div class="min-w-0">
                                 <label for="prix-max" class="block text-sm text-ink/70">Max.</label>
                                 <input id="prix-max" name="prix_max" type="number" inputmode="numeric" min="0"
                                        value="{{ request('prix_max') }}"
                                        placeholder="{{ $priceRanges?->max_price !== null ? (int) $priceRanges->max_price : 200 }}"
-                                       class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
+                                       class="mt-1 w-full min-w-0 rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
                             </div>
                         </div>
                     </fieldset>
@@ -94,7 +94,7 @@
                     <div>
                         <label for="quartier" class="text-xs font-bold uppercase tracking-[0.12em] text-ink/50">Quartier</label>
                         <select id="quartier" name="quartier"
-                                class="mt-3 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2.5 text-sm text-ink/80 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
+                                class="mt-3 w-full min-w-0 max-w-full rounded-xl border border-ink/15 bg-cream px-3 py-2.5 text-sm text-ink/80 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
                             <option value="">Tous les quartiers</option>
                             @foreach ($locations as $location)
                                 <option value="{{ $location }}" @selected(request('quartier') === $location)>
@@ -127,7 +127,7 @@
             </aside>
 
             <!-- ---------- Résultats ---------- -->
-            <div>
+            <div class="min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <p class="text-sm text-ink/60">
                         <strong class="font-semibold text-ink/80">{{ $articles->total() }} annonce{{ $articles->total() > 1 ? 's' : '' }}</strong>

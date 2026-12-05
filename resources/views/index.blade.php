@@ -26,9 +26,9 @@
             <form action="{{ route('search') }}" method="get" class="mx-auto mt-8 flex max-w-2xl flex-col gap-2 rounded-2xl border border-ink/10 bg-paper p-2 shadow-soft sm:flex-row sm:rounded-full sm:items-center">
                 <label for="q" class="sr-only">Que cherches-tu&nbsp;?</label>
                 <input id="q" name="q" type="search" placeholder="Vélo, table, jeux de société…"
-                       class="w-full rounded-xl border-0 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:ring-0 sm:flex-1">
+                       class="w-full min-w-0 rounded-xl border-0 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:ring-0 sm:flex-1">
                 <label for="categorie" class="sr-only">Catégorie</label>
-                <select id="categorie" name="categorie[]" class="rounded-xl border-0 bg-cream px-3 py-3 text-sm text-ink/80 focus:ring-0">
+                <select id="categorie" name="categorie[]" class="w-full min-w-0 max-w-full rounded-xl border-0 bg-cream px-3 py-3 text-sm text-ink/80 focus:ring-0 sm:w-auto">
                     <option value="">Toutes catégories</option>
 
                     @foreach ($categories as $category)
