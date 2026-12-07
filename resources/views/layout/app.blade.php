@@ -53,7 +53,7 @@
                        class="whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm font-semibold transition {{ request()->routeIs('dashboard.*') ? 'border-terracotta-300 bg-terracotta-50 text-terracotta-700' : 'border-ink/15 bg-paper text-ink hover:border-ink/30 hover:bg-cream' }}">Mon compte</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium text-ink/70 transition hover:bg-cream hover:text-terracotta-700">Se déconnecter</button>
+                        <x-ui.button variant="ghost" class="whitespace-nowrap">Se déconnecter</x-ui.button>
                     </form>
                     <a href="{{ route('articles.create') }}" class="whitespace-nowrap rounded-xl bg-terracotta-500 px-4 py-2 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">Publier une annonce</a>
                 @else

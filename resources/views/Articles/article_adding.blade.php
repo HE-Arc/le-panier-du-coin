@@ -40,13 +40,9 @@
             <!-- ---------- Actions ---------- -->
             <div class="flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
                 <!-- TODO: repasser ce bouton en type="submit" quand la route POST existera. -->
-                <button type="submit" class="rounded-xl bg-terracotta-500 px-6 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600 sm:flex-1">
-                    Publier l'annonce
-                </button>
+                <x-ui.button class="sm:flex-1">Publier l'annonce</x-ui.button>
                 <!-- TODO: implémenter l'enregistrement de brouillon quand la BDD sera prête. -->
-                <button type="button" class="rounded-xl border border-ink/15 bg-paper px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 sm:flex-1">
-                    Enregistrer le brouillon
-                </button>
+                <x-ui.button variant="secondary" type="button" class="sm:flex-1">Enregistrer le brouillon</x-ui.button>
                 <a href="{{ route('articles.index') }}" class="text-center text-sm font-semibold text-ink/60 hover:text-terracotta-600 sm:px-4">Annuler</a>
             </div>
         </form>

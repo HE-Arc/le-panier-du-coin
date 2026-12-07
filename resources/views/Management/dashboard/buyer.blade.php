@@ -45,7 +45,7 @@
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-2">
                                 <h3 class="font-display font-semibold text-ink">{{ $article->title }}</h3>
-                                <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $status['classes'] }}">{{ $status['label'] }}</span>
+                                <x-ui.badge size="xs" :class="$status['classes']">{{ $status['label'] }}</x-ui.badge>
                                 @if ($purchase->unread_count)
                                     <span class="rounded-full bg-terracotta-500 px-2 py-0.5 text-[11px] font-bold text-paper">{{ $purchase->unread_count }} non {{ Str::plural('lu', $purchase->unread_count) }}</span>
                                 @endif
@@ -83,7 +83,7 @@
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <h3 class="font-display font-semibold text-ink">{{ $demande->title }}</h3>
-                                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $demande->status->badgeClasses() }}">{{ $demande->status->label() }}</span>
+                                    <x-ui.badge size="xs" :class="$demande->status->badgeClasses()">{{ $demande->status->label() }}</x-ui.badge>
                                     @if ($demande->unread_count)
                                         <span class="rounded-full bg-terracotta-500 px-2 py-0.5 text-[11px] font-bold text-paper">{{ $demande->unread_count }} non {{ Str::plural('lu', $demande->unread_count) }}</span>
                                     @endif
@@ -124,9 +124,7 @@
         </section>
 
         <!-- Suppression de compte -->
-        <section class="mt-10 rounded-2xl border border-terracotta-200 bg-terracotta-50 p-5">
-            <h2 class="font-display text-lg font-bold text-terracotta-800">Se désinscrire</h2>
-            <p class="mt-1 text-sm text-terracotta-700">Supprime définitivement ton compte.</p>
+        <x-ui.deletion-card title="Se désinscrire" description="Supprime définitivement ton compte." class="mt-10">
             <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
                 @csrf
                 @method('DELETE')
@@ -138,10 +136,10 @@
                     <p class="mt-1 text-xs text-terracotta-600">{{ $message }}</p>
                     @enderror
                 </div>
-                <button type="submit" class="rounded-xl bg-terracotta-500 px-5 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                <x-ui.button size="sm">
                     Supprimer mon compte
-                </button>
+                </x-ui.button>
             </form>
-        </section>
+        </x-ui.deletion-card>
     </section>
 @endsection

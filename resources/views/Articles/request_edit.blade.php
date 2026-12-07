@@ -45,8 +45,7 @@
                 <legend class="px-1 font-display text-lg font-semibold text-ink">Statut de la demande</legend>
                 <div class="mt-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-6">
                     @foreach ($statuses as $status)
-                        <x-ui.check
-                            type="radio"
+                        <x-ui.radio
                             name="statut"
                             :value="$status->value"
                             :checked="old('statut', $demande->status->value) === $status->value"
@@ -70,10 +69,8 @@
 
             <!-- ---------- Actions ---------- -->
             <div class="flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
-                <button type="submit" class="rounded-xl bg-terracotta-500 px-6 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600 sm:flex-1">
-                    Mettre à jour
-                </button>
-                <a href="{{ route('dashboard.buyer') }}" class="rounded-xl border border-ink/15 bg-paper px-6 py-3 text-center text-sm font-semibold text-ink transition hover:border-ink/30 sm:flex-1">Annuler</a>
+                <x-ui.button class="sm:flex-1">Mettre à jour</x-ui.button>
+                <x-ui.button variant="secondary" :href="route('dashboard.buyer')" class="sm:flex-1">Annuler</x-ui.button>
             </div>
         </form>
 

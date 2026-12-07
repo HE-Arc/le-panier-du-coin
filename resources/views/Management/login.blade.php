@@ -61,9 +61,9 @@
                     <a href="{{ route('password.request') }}" class="text-sm font-semibold text-terracotta-600 hover:text-terracotta-700">Mot de passe oublié&nbsp;?</a>
                 </div>
 
-                <button type="submit" class="w-full rounded-xl bg-terracotta-500 px-6 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                <x-ui.button class="w-full">
                     Se connecter
-                </button>
+                </x-ui.button>
             </form>
 
             <p class="mt-6 border-t border-ink/10 pt-5 text-center text-sm text-ink/70">

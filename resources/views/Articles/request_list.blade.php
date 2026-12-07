@@ -94,8 +94,8 @@
                         </p>
                     </div>
                     <div class="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-                        <span class="rounded-full bg-sage-100 px-2.5 py-1 text-xs font-semibold text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</span>
-                        <span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $demande->status->badgeClasses() }}">{{ $demande->status->label() }}</span>
+                        <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</x-ui.badge>
+                        <x-ui.badge size="sm" :class="$demande->status->badgeClasses()">{{ $demande->status->label() }}</x-ui.badge>
                         @if ($demande->isContactable())
                             @auth
                                 @if (auth()->id() !== $demande->requester_id)

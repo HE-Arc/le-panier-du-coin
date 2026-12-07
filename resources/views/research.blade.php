@@ -56,13 +56,10 @@
                         <legend class="text-xs font-bold uppercase tracking-[0.12em] text-ink/50">Catégorie</legend>
                         <div class="mt-3 space-y-2.5">
                             @forelse ($categories as $category)
-                                <label class="flex items-center gap-2.5 text-sm text-ink/75">
-                                    <input type="checkbox" name="categorie[]" value="{{ $category->id }}"
-                                           @checked(in_array($category->id, (array) request('categorie', [])))
-                                           class="h-4 w-4 rounded border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
+                                <x-ui.checkbox name="categorie[]" :value="$category->id" :checked="in_array($category->id, (array) request('categorie', []))">
                                     {{ $category->title }}
                                     <span class="text-ink/45">({{ $category->articles_count }})</span>
-                                </label>
+                                </x-ui.checkbox>
                             @empty
                                 <p class="text-sm text-ink/50">Aucune catégorie disponible.</p>
                             @endforelse
@@ -109,12 +106,9 @@
                         <legend class="text-xs font-bold uppercase tracking-[0.12em] text-ink/50">État</legend>
                         <div class="mt-3 space-y-2.5">
                             @foreach ($conditions as $condition)
-                                <label class="flex items-center gap-2.5 text-sm text-ink/75">
-                                    <input type="checkbox" name="etat[]" value="{{ $condition->value }}"
-                                           @checked(in_array($condition->value, (array) request('etat', [])))
-                                           class="h-4 w-4 rounded border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
+                                <x-ui.checkbox name="etat[]" :value="$condition->value" :checked="in_array($condition->value, (array) request('etat', []))">
                                     {{ $condition->label() }}
-                                </label>
+                                </x-ui.checkbox>
                             @endforeach
                         </div>
                     </fieldset>
@@ -149,34 +143,12 @@
 
                 <div class="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                     @forelse ($articles as $article)
-                        <a href="{{ route('articles.show', $article) }}"
-                           class="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
-                            <div class="relative aspect-[4/3] overflow-hidden bg-sage-100">
-                                @if ($article->primaryPicture)
-                                    <img src="{{ asset('storage/' . $article->primaryPicture->image_path) }}"
-                                         alt="{{ $article->title }}"
-                                         class="h-full w-full object-cover">
-                                @endif
-                                <span class="absolute left-3 top-3 rounded-full bg-paper/90 px-2.5 py-1 text-[11px] font-semibold text-ink/70">
-                                    {{ $article->category?->title }}
-                                </span>
-                            </div>
-                            <div class="flex flex-1 flex-col p-4">
-                                <div class="flex items-start justify-between gap-3">
-                                    <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">
-                                        {{ $article->title }}
-                                    </h3>
-                                    <p class="shrink-0 font-semibold text-terracotta-600">
-                                        {{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€
-                                    </p>
-                                </div>
-                                <p class="mt-1 text-sm text-ink/60">{{ $article->seller?->name }} · {{ $article->location }}</p>
-                                <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">
-                                    <span class="text-ink/50">{{ $article->condition->label() }}</span>
-                                    <span>{{ $article->published_at?->diffForHumans() ?? 'non publié' }}</span>
-                                </div>
-                            </div>
-                        </a>
+                        <x-ui.article-card :article="$article">
+                            <x-slot:meta>
+                                <span class="text-ink/50">{{ $article->condition->label() }}</span>
+                                <span>{{ $article->published_at?->diffForHumans() ?? 'non publié' }}</span>
+                            </x-slot:meta>
+                        </x-ui.article-card>
                     @empty
                         <p class="col-span-full rounded-2xl border border-dashed border-ink/15 bg-paper p-10 text-center text-sm text-ink/60">
                             Aucune annonce disponible pour le moment.

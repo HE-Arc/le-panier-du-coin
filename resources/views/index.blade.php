@@ -112,29 +112,7 @@
             <!-- Carte annonce (modèle pour toutes les pages) -->
             @forelse($newArticles as $newArticle)
 
-                <a href="{{ route('articles.show', $newArticle) }}" class="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
-                    <div class="relative aspect-[4/3] overflow-hidden bg-sage-100">
-                        @if ($newArticle->primaryPicture)
-                            <img src="{{ asset('storage/' . $newArticle->primaryPicture->image_path) }}"
-                                 alt="{{ $newArticle->title }}"
-                                 class="h-full w-full object-cover">
-                        @endif
-                        <span class="absolute left-3 top-3 rounded-full bg-paper/90 px-2.5 py-1 text-[11px] font-semibold text-ink/70">{{ $newArticle->category?->title }}</span>
-                    </div>
-                    <div class="flex flex-1 flex-col p-4">
-                        <div class="flex items-start justify-between gap-3">
-                            <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">{{ $newArticle->title }}</h3>
-                            <p class="shrink-0 font-semibold text-terracotta-600">{{ number_format((float) $newArticle->price, 0, ',', ' ') }}&nbsp;€</p>
-                        </div>
-                        <p class="mt-1 text-sm text-ink/60">{{ $newArticle->seller?->name }} · {{ $newArticle->location }}</p>
-                        <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">
-                            <span class="flex items-center gap-1">
-                                {{ $newArticle->condition->label() }}
-                            </span>
-                            <span>{{ $newArticle->published_at?->diffForHumans() ?? 'non publié' }}</span>
-                        </div>
-                    </div>
-                </a>
+                <x-ui.article-card :article="$newArticle" />
 
             @empty
                 <p class="col-span-full rounded-2xl border border-dashed border-ink/15 bg-paper p-10 text-center text-sm text-ink/60">

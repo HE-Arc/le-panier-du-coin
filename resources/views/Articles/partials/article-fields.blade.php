@@ -80,7 +80,7 @@
         <legend class="font-display text-lg font-semibold text-ink">État</legend>
         <div class="mt-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-6">
             @foreach ($conditions as $condition)
-                <x-ui.check type="radio" name="etat" :value="$condition->value" :checked="old('etat', $article?->condition?->value ?? 'like_new') === $condition->value" :label="$condition->label()" />
+                <x-ui.radio name="etat" :value="$condition->value" :checked="old('etat', $article?->condition?->value ?? 'like_new') === $condition->value" :label="$condition->label()" />
             @endforeach
         </div>
     </fieldset>
