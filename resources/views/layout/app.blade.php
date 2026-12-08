@@ -15,9 +15,7 @@
     <title>@hasSection('title')@yield('title') — @endif{{ 'Le Panier du coin' }}</title>
     <meta name="description" content="@yield('meta_description', 'La brocante communautaire de ta ville : vends, cherche et trouve des objets près de chez toi.')">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="{{ asset('assets/theme.js') }}"></script>
-    <link rel="stylesheet" href="{{ asset('assets/style.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen font-sans antialiased">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Aller au contenu</a>
