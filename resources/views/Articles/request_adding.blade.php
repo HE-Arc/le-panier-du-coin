@@ -10,11 +10,9 @@
                 ['label' => 'Nouvelle demande'],
             ]" />
 
-            <div class="mt-5 flex items-start gap-3 rounded-2xl border border-sage-200 bg-sage-50 p-4">
-                <p class="text-sm leading-relaxed text-sage-800">
-                    Déposer une demande, c'est gratuit et ne t'engage à rien.
-                </p>
-            </div>
+            <p class="mt-5 w-full rounded-2xl border border-sage-200 bg-sage-50 p-4 text-sm leading-relaxed text-sage-800">
+                Déposer une demande, c'est gratuit et ne t'engage à rien.
+            </p>
 
             <h1 class="mt-6 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Déposer une demande</h1>
             <p class="mt-3 text-base leading-relaxed text-ink/70">
@@ -29,11 +27,9 @@
             @csrf
 
             <!-- Encart d'aide -->
-            <div class="flex items-start gap-3 rounded-2xl border border-sage-200 bg-sage-50 p-4">
-                <p class="text-sm leading-relaxed text-sage-800">
-                    Plus ta demande est précise, plus les vendeurs peuvent te répondre utilement.
-                </p>
-            </div>
+            <p class="w-full rounded-2xl border border-sage-200 bg-sage-50 p-4 text-sm leading-relaxed text-sage-800">
+                Plus ta demande est précise, plus les vendeurs peuvent te répondre utilement.
+            </p>
 
             @include('Articles.partials.request-fields', [
                 'itemRequest' => null,

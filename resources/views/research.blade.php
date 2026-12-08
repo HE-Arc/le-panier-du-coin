@@ -36,9 +36,7 @@
     </section>
 
     <!-- ============================ FILTRES + RÉSULTATS ============================ -->
-    <section class="mx-auto max-w-6xl px-4 py-8">
-        <div class="grid gap-6 lg:grid-cols-[270px_1fr] lg:items-start">
-
+    <section class="mx-auto max-w-6xl px-4 py-8 grid gap-6 lg:grid-cols-[270px_1fr] lg:items-start">
             <!-- ---------- Filtres (au-dessus des résultats en mobile, colonne sticky en lg) ---------- -->
             <aside aria-label="Filtres de recherche" class="rounded-2xl border border-ink/10 bg-paper p-5 shadow-soft lg:sticky lg:top-24">
                 <div class="flex items-center justify-between gap-3">
@@ -146,7 +144,7 @@
                         <x-ui.article-card :article="$article">
                             <x-slot:meta>
                                 <span class="text-ink/50">{{ $article->condition->label() }}</span>
-                                <span>{{ $article->published_at?->diffForHumans() ?? 'non publié' }}</span>
+                                {{ $article->published_at?->diffForHumans() ?? 'non publié' }}
                             </x-slot:meta>
                         </x-ui.article-card>
                     @empty
@@ -161,6 +159,5 @@
                     {{ $articles->links() }}
                 </div>
             </div>
-        </div>
     </section>
 @endsection

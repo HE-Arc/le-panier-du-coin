@@ -72,13 +72,11 @@
             </p>
         </div>
 
-        <p class="mt-6 text-center text-xs text-ink/45">
-            <span class="inline-flex items-center gap-1.5">
+        <p class="mt-6 flex items-center justify-center gap-1.5 text-center text-xs text-ink/45">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true">
                     <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
                 </svg>
                 Protégé par connexion chiffrée
-            </span>
         </p>
     </div>
 @endsection

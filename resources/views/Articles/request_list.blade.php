@@ -124,12 +124,10 @@
         </ul>
 
         @if ($demandes->hasMorePages())
-            <div class="mt-8 flex justify-center">
-                <a href="{{ request()->fullUrlWithQuery(['nombre' => $nombreSuivant, 'page' => null]) }}"
-                   class="rounded-xl border border-ink/15 bg-paper px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream">
-                    Charger plus de demandes
-                </a>
-            </div>
+            <a href="{{ request()->fullUrlWithQuery(['nombre' => $nombreSuivant, 'page' => null]) }}"
+               class="mt-8 mx-auto block w-fit rounded-xl border border-ink/15 bg-paper px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream">
+                Charger plus de demandes
+            </a>
         @endif
     </section>
 @endsection

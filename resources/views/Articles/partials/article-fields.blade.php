@@ -48,15 +48,13 @@
 <!-- ---------- Prix ---------- -->
 <x-ui.card>
     <div class="flex flex-wrap items-end justify-between gap-4">
-        <div class="min-w-0 flex-1 sm:min-w-[10rem]">
-            <x-ui.field for="prix" label="Prix">
-                <div class="mt-3 flex min-w-0 items-stretch">
-                    <x-ui.input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" :required="$article !== null" value="{{ old('prix', $article ? (float) $article->price : 45) }}"
-                                placeholder="0" rounded="l" />
-                    <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>
-                </div>
-            </x-ui.field>
-        </div>
+        <x-ui.field for="prix" label="Prix" class="min-w-0 flex-1 sm:min-w-[10rem]">
+            <div class="mt-3 flex min-w-0 items-stretch">
+                <x-ui.input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" :required="$article !== null" value="{{ old('prix', $article ? (float) $article->price : 45) }}"
+                            placeholder="0" rounded="l" />
+                <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>
+            </div>
+        </x-ui.field>
 
         <label class="flex items-center gap-2.5 pb-3 text-sm text-ink/75">
             <input type="checkbox" name="negociation" value="1" @checked(old('negociation', $article?->negotiable)) class="h-4 w-4 rounded border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
@@ -108,6 +106,6 @@
 <x-ui.card>
     <label class="flex items-start gap-3 text-sm leading-relaxed text-ink/75">
         <input type="checkbox" name="certification" value="1" required @checked(old('certification')) class="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
-        <span>Je certifie que cet objet est autorisé à la vente et que les photos sont les miennes.</span>
+        Je certifie que cet objet est autorisé à la vente et que les photos sont les miennes.
     </label>
 </x-ui.card>
