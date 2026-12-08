@@ -19,9 +19,7 @@
             @isset($meta)
                 {{ $meta }}
             @else
-                <span class="flex items-center gap-1">
-                    {{ $article->condition->label() }}
-                </span>
+                {{ $article->condition->label() }}
                 <span>{{ $article->published_at?->diffForHumans() ?? 'non publié' }}</span>
             @endisset
         </div>
