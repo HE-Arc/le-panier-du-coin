@@ -34,4 +34,20 @@ class StoreArticleRequest extends FormRequest
             'certification' => ['accepted'],
         ];
     }
+
+    public function attributes(): array
+{
+    return [
+        'titre' => 'titre',
+        'prix' => 'prix',
+        'brand' => 'marque',
+        'categorie' => 'catégorie',
+        'etat' => 'état',
+        'quartier' => 'quartier',
+        'disponibilite' => 'disponibilité',
+        'certification' => 'certification',
+        'photos' => 'photos',
+        'photos.*' => 'photo',
+    ];
+}
 }

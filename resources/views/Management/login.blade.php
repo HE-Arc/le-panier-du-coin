@@ -58,7 +58,7 @@
                                class="h-4 w-4 rounded border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
                         Rester connecté
                     </label>
-                    <a href="{{ route('password.request') }}" class="text-sm font-semibold text-terracotta-600 hover:text-terracotta-700">Mot de passe oublié&nbsp;?</a>
+                    {{-- <a href="{{ route('password.request') }}" class="text-sm font-semibold text-terracotta-600 hover:text-terracotta-700">Mot de passe oublié&nbsp;?</a> --}}
                 </div>
 
                 <x-ui.button class="w-full">

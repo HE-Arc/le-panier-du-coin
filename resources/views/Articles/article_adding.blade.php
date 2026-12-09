@@ -12,20 +12,15 @@
             <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h1 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Publier une annonce</h1>
-                    <p class="mt-2 text-sm text-ink/65">Étape 1 sur 2 · Tes coordonnées seront visibles par les acheteurs.</p>
+                    <p class="mt-2 text-sm text-ink/65">Tes coordonnées seront visibles par les acheteurs.</p>
                 </div>
-                <p class="flex items-center gap-1.5 rounded-full border border-sage-200 bg-sage-50 px-3 py-1.5 text-xs font-semibold text-sage-700" role="status">
-                    <span class="h-1.5 w-1.5 rounded-full bg-sage-500" aria-hidden="true"></span>
-                    Brouillon enregistré
-                </p>
             </div>
         </div>
     </section>
 
     <!-- ============================ FORMULAIRE ============================ -->
     <section class="mx-auto max-w-3xl px-4 py-8">
-        <!-- TODO: brancher ce formulaire sur une route POST + validation + stockage des photos quand la BDD sera prête. -->
-        <!-- TODO: changer action en onsubmit pour du JS-->
+        <x-form-errors />
         <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
             @include('Articles.partials.article-fields', [
@@ -39,11 +34,8 @@
 
             <!-- ---------- Actions ---------- -->
             <div class="flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
-                <!-- TODO: repasser ce bouton en type="submit" quand la route POST existera. -->
                 <x-ui.button class="sm:flex-1">Publier l'annonce</x-ui.button>
-                <!-- TODO: implémenter l'enregistrement de brouillon quand la BDD sera prête. -->
-                <x-ui.button variant="secondary" type="button" class="sm:flex-1">Enregistrer le brouillon</x-ui.button>
-                <a href="{{ route('articles.index') }}" class="text-center text-sm font-semibold text-ink/60 hover:text-terracotta-600 sm:px-4">Annuler</a>
+                <x-ui.button variant="secondary" :href="route('articles.index')" class="sm:flex-1">Annuler</x-ui.button>
             </div>
         </form>
     </section>

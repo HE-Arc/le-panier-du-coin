@@ -23,6 +23,7 @@
 
     <!-- ============================ FORMULAIRE ============================ -->
     <section class="mx-auto max-w-3xl px-4 py-10">
+        <x-form-errors />
         <form method="POST" action="{{ route('requests.store') }}" class="space-y-6">
             @csrf
 

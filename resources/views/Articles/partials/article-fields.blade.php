@@ -12,8 +12,6 @@
             Choisir des photos
         </label>
         <input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png" multiple class="sr-only">
-        @error('photos') <p class="mt-2 text-xs text-red-600">{{ $message }}</p> @enderror
-        @error('photos.*') <p class="mt-2 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 
     <div id="photos-preview" class="mt-4 grid grid-cols-4 gap-3" aria-live="polite"@if ($article) data-existing="{{ json_encode($existingPictures) }}"@endif></div>
@@ -21,7 +19,7 @@
         <input type="hidden" name="cover" id="photos-cover">
         <div id="photos-removed"></div>
     @endif
-    <p id="photos-error" class="mt-2 text-xs text-red-600" role="alert"></p>
+    <p id="photos-error" class="mt-2 text-xs text-terracotta-600" role="alert"></p>
     <p class="mt-3 text-xs text-ink/55">
         <span id="photos-count">0 / 4 photos</span> · Clique sur une photo pour la mettre en couverture.
     </p>
@@ -30,7 +28,7 @@
 <!-- ---------- Titre + description ---------- -->
 <x-ui.card>
     <x-ui.field for="titre" label="Titre de l'annonce">
-        <x-ui.input id="titre" name="titre" type="text" required maxlength="80" value="{{ old('titre', $article?->title ?? 'Vélo de ville — 3 vitesses') }}"
+        <x-ui.input id="titre" name="titre" type="text" required maxlength="80" value="{{ old('titre', $article?->title) }}"
                     placeholder="Ex. Vélo de ville — 3 vitesses" class="mt-3" />
     </x-ui.field>
 
@@ -50,7 +48,7 @@
     <div class="flex flex-wrap items-end justify-between gap-4">
         <x-ui.field for="prix" label="Prix" class="min-w-0 flex-1 sm:min-w-[10rem]">
             <div class="mt-3 flex min-w-0 items-stretch">
-                <x-ui.input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" :required="$article !== null" value="{{ old('prix', $article ? (float) $article->price : 45) }}"
+                <x-ui.input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" required value="{{ old('prix', $article ? (float) $article->price : null) }}"
                             placeholder="0" rounded="l" />
                 <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>
             </div>
@@ -88,7 +86,7 @@
 <!-- TODO: à adapter selon la BDD -->
 <x-ui.card>
     <x-ui.field for="quartier" label="Quartier">
-        <x-ui.select id="quartier" name="quartier" :required="$article !== null" class="mt-3">
+        <x-ui.select id="quartier" name="quartier" required class="mt-3">
             @foreach ($quartiers as $quartier)
                 <option value="{{ $quartier->value }}" @selected(old('quartier', $quartierSlug) === $quartier->value)>{{ $quartier->label() }}</option>
             @endforeach
