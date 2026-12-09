@@ -15,16 +15,14 @@
     <title>@hasSection('title')@yield('title') — @endif{{ 'Le Panier du coin' }}</title>
     <meta name="description" content="@yield('meta_description', 'La brocante communautaire de ta ville : vends, cherche et trouve des objets près de chez toi.')">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="{{ asset('assets/theme.js') }}"></script>
-    <link rel="stylesheet" href="{{ asset('assets/style.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen font-sans antialiased">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Aller au contenu</a>
 
     <!-- ================================= Barre de navigation() ================================= -->
     <header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/90 backdrop-blur">
-        <div class="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
+        <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 lg:gap-6">
             <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2">
                 <span class="grid h-9 w-9 place-items-center rounded-xl bg-terracotta-100 text-terracotta-600" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
@@ -46,17 +44,19 @@
                 @endforeach
             </nav>
 
-            <div class="ml-auto hidden items-center gap-2 md:flex">
+            <div class="ml-auto hidden shrink-0 items-center gap-2 md:flex">
                 @auth
-                    <a href="{{ route('dashboard.buyer') }}" class="rounded-xl bg-terracotta-500 px-4 py-2 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">Mon compte</a>
+                    <a href="{{ route('dashboard.buyer') }}"
+                       @if (request()->routeIs('dashboard.*')) aria-current="page" @endif
+                       class="whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm font-semibold transition {{ request()->routeIs('dashboard.*') ? 'border-terracotta-300 bg-terracotta-50 text-terracotta-700' : 'border-ink/15 bg-paper text-ink hover:border-ink/30 hover:bg-cream' }}">Mon compte</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="rounded-xl px-4 py-2 text-sm font-semibold text-ink/80 hover:bg-cream hover:text-ink">Se déconnecter</button>
+                        <x-ui.button variant="ghost" class="whitespace-nowrap">Se déconnecter</x-ui.button>
                     </form>
-                    <a href="{{ route('articles.create') }}" class="rounded-xl bg-terracotta-500 px-4 py-2 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">Publier une annonce</a>
+                    <a href="{{ route('articles.create') }}" class="whitespace-nowrap rounded-xl bg-terracotta-500 px-4 py-2 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">Publier une annonce</a>
                 @else
-                    <a href="{{ route('login') }}" class="rounded-xl px-4 py-2 text-sm font-semibold text-ink/80 hover:bg-cream hover:text-ink">Se connecter</a>
-                    <a href="{{ route('login') }}" class="rounded-xl bg-terracotta-500 px-4 py-2 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">Publier une annonce</a>
+                    <a href="{{ route('login') }}" class="whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold text-ink/80 transition hover:bg-cream hover:text-ink">Se connecter</a>
+                    <a href="{{ route('login') }}" class="whitespace-nowrap rounded-xl bg-terracotta-500 px-4 py-2 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">Publier une annonce</a>
                 @endauth
             </div>
 
@@ -76,15 +76,17 @@
             @endforeach
             <div class="mt-3 flex flex-col gap-2 border-t border-ink/10 pt-3">
                 @auth
-                    <span class="px-4 py-2.5 text-center text-sm font-semibold text-ink">Mon compte</span>
+                    <a href="{{ route('dashboard.buyer') }}"
+                       @if (request()->routeIs('dashboard.*')) aria-current="page" @endif
+                       class="rounded-xl border px-4 py-2.5 text-center text-sm font-semibold transition {{ request()->routeIs('dashboard.*') ? 'border-terracotta-300 bg-terracotta-50 text-terracotta-700' : 'border-ink/15 bg-paper text-ink hover:border-ink/30 hover:bg-cream' }}">Mon compte</a>
+                    <a href="{{ route('articles.create') }}" class="rounded-xl bg-terracotta-500 px-4 py-2.5 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">Publier une annonce</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="w-full rounded-xl border border-ink/15 px-4 py-2.5 text-center text-sm font-semibold text-ink">Se déconnecter</button>
+                        <button type="submit" class="w-full rounded-xl px-4 py-2.5 text-center text-sm font-medium text-ink/70 transition hover:bg-cream hover:text-terracotta-700">Se déconnecter</button>
                     </form>
-                    <a href="{{ route('articles.create') }}" class="rounded-xl bg-terracotta-500 px-4 py-2.5 text-center text-sm font-semibold text-paper">Publier une annonce</a>
                 @else
-                    <a href="{{ route('login') }}" class="rounded-xl border border-ink/15 px-4 py-2.5 text-center text-sm font-semibold text-ink">Se connecter</a>
-                    <a href="{{ route('login') }}" class="rounded-xl bg-terracotta-500 px-4 py-2.5 text-center text-sm font-semibold text-paper">Publier une annonce</a>
+                    <a href="{{ route('login') }}" class="rounded-xl border border-ink/15 px-4 py-2.5 text-center text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream">Se connecter</a>
+                    <a href="{{ route('login') }}" class="rounded-xl bg-terracotta-500 px-4 py-2.5 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">Publier une annonce</a>
                 @endauth
             </div>
         </nav>

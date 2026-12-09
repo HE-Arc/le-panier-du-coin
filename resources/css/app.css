@@ -1,9 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&display=swap');
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/*
+ * Design tokens — Le Panier du coin.
+ * Source unique de la palette, des polices et des ombres.
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-cream: #faf6f0;
+    --color-paper: #fffdf9;
+    --color-ink: #2b2622;
+
+    --color-terracotta-50: #fbf1ec;
+    --color-terracotta-100: #f6e2d8;
+    --color-terracotta-200: #edc5b4;
+    --color-terracotta-300: #e1a189;
+    --color-terracotta-400: #d27d61;
+    --color-terracotta-500: #c2603b;
+    --color-terracotta-600: #a8502f;
+    --color-terracotta-700: #8a4126;
+    --color-terracotta-800: #6e3420;
+    --color-terracotta-900: #5a2c1c;
+
+    --color-sage-50: #f1f4ef;
+    --color-sage-100: #e3eae0;
+    --color-sage-200: #c8d5c2;
+    --color-sage-300: #a6bc9d;
+    --color-sage-400: #819e76;
+    --color-sage-500: #5c7357;
+    --color-sage-600: #4a5d46;
+    --color-sage-700: #3b4a38;
+    --color-sage-800: #313d2f;
+    --color-sage-900: #2a3428;
+
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, sans-serif;
+
+    --shadow-soft: 0 1px 2px rgba(43, 38, 34, 0.04), 0 10px 30px -18px rgba(43, 38, 34, 0.35);
+    --shadow-lift: 0 2px 4px rgba(43, 38, 34, 0.05), 0 18px 40px -20px rgba(43, 38, 34, 0.45);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-cream);
+        color: var(--color-ink);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background-color: #f6e2d8;
+        color: #6e3420;
+    }
+
+    /* Focus visible cohérent sur toutes les maquettes. */
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid #c2603b;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+
+    /* Tailwind v3 appliquait cursor: pointer aux boutons, v4 non : comportement conservé. */
+    :where(button, [role='button']):not(:disabled) {
+        cursor: pointer;
+    }
 }

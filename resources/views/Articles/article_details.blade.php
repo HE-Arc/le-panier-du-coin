@@ -123,17 +123,11 @@
                                 @if (auth()->id() !== $article->seller_id)
                                     <form method="POST" action="{{ route('articles.contact', $article) }}">
                                         @csrf
-                                        <button type="submit"
-                                                class="w-full rounded-xl bg-terracotta-500 px-5 py-3 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
-                                            Contacter le vendeur
-                                        </button>
+                                        <x-ui.button size="sm" class="w-full">Contacter le vendeur</x-ui.button>
                                     </form>
                                 @endif
                             @else
-                                <a href="{{ route('login') }}"
-                                   class="block w-full rounded-xl bg-terracotta-500 px-5 py-3 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
-                                    Contacter le vendeur
-                                </a>
+                                <x-ui.button :href="route('login')" size="sm" class="block w-full">Contacter le vendeur</x-ui.button>
                             @endauth
                         </div>
                     @endif

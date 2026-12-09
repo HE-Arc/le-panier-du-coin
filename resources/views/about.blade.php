@@ -2,15 +2,9 @@
 @section('title', "Qui sommes-nous")
 @section("content")
     <!-- ============================ HERO ÉDITORIAL ============================ -->
-    <section class="relative overflow-hidden border-b border-ink/10">
-        <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-            <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-terracotta-100 blur-3xl opacity-70"></div>
-            <div class="absolute -left-20 top-32 h-64 w-64 rounded-full bg-sage-100 blur-3xl opacity-70"></div>
-        </div>
-
+    <section class="relative overflow-hidden border-b border-ink/10 before:absolute before:-right-24 before:-top-24 before:h-72 before:w-72 before:rounded-full before:bg-terracotta-100 before:blur-3xl before:opacity-70 before:pointer-events-none before:-z-10 after:absolute after:-left-20 after:top-32 after:h-64 after:w-64 after:rounded-full after:bg-sage-100 after:blur-3xl after:opacity-70 after:pointer-events-none after:-z-10">
         <div class="mx-auto max-w-6xl px-4 py-14 lg:py-20">
-            <p class="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink/70">
-                <span class="h-1.5 w-1.5 rounded-full bg-terracotta-500" aria-hidden="true"></span>
+            <p class="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink/70 before:h-1.5 before:w-1.5 before:rounded-full before:bg-terracotta-500">
                 Qui sommes-nous&nbsp;?
             </p>
             <h1 class="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
@@ -25,9 +19,8 @@
     </section>
 
     <!-- ============================ NOTRE HISTOIRE ============================ -->
-    <section class="mx-auto max-w-6xl px-4 py-14" aria-labelledby="titre-histoire">
-        <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
+    <section class="mx-auto max-w-6xl px-4 py-14 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="titre-histoire">
+        <div>
                 <p class="text-xs font-bold uppercase tracking-[0.15em] text-sage-600">Notre histoire</p>
                 <h2 id="titre-histoire" class="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                     D'un constat de voisinage à un marché de quartier.
@@ -56,7 +49,6 @@
                     garantie à distance.
                 </p>
             </div>
-        </div>
     </section>
 
     <!-- ============================ NOS VALEURS ============================ -->
