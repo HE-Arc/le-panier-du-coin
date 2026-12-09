@@ -49,6 +49,8 @@
         ],
         "deploy": [
             "@composer install --no-dev --optimize-autoloader --no-interaction",
+            "npm ci --no-audit --no-fund",
+            "npm run build",
             "@php artisan down --retry=60",
             "@php artisan migrate --force",
             "@php -r \"if (!file_exists('public/storage')) { passthru('php artisan storage:link --ansi'); }\"",
