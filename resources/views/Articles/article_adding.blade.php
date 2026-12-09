@@ -34,11 +34,8 @@
 
             <!-- ---------- Actions ---------- -->
             <div class="flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
-                <!-- TODO: repasser ce bouton en type="submit" quand la route POST existera. -->
-                <button type="submit" class="rounded-xl bg-terracotta-500 px-6 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600 sm:flex-1">
-                    Publier l'annonce
-                </button>
-                <a href="{{ route('articles.index') }}" class="text-center text-sm font-semibold text-ink/60 hover:text-terracotta-600 sm:px-4">Annuler</a>
+                <x-ui.button class="sm:flex-1">Publier l'annonce</x-ui.button>
+                <x-ui.button variant="secondary" :href="route('articles.index')" class="sm:flex-1">Annuler</x-ui.button>
             </div>
         </form>
     </section>
