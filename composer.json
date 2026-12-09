@@ -51,6 +51,7 @@
             "@composer install --no-dev --optimize-autoloader --no-interaction",
             "@php artisan down --retry=60",
             "@php artisan migrate --force",
+            "@php -r \"if (!file_exists('public/storage')) { passthru('php artisan storage:link --ansi'); }\"",
             "@php artisan optimize:clear",
             "@php artisan config:cache",
             "@php artisan route:cache",
