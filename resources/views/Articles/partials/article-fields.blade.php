@@ -48,7 +48,7 @@
     <div class="flex flex-wrap items-end justify-between gap-4">
         <x-ui.field for="prix" label="Prix" class="min-w-0 flex-1 sm:min-w-[10rem]">
             <div class="mt-3 flex min-w-0 items-stretch">
-                <x-ui.input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" :required="$article !== null" value="{{ old('prix', $article ? (float) $article->price : required,null) }}"
+                <x-ui.input id="prix" name="prix" type="number" inputmode="numeric" min="0" step="1" required value="{{ old('prix', $article ? (float) $article->price : null) }}"
                             placeholder="0" rounded="l" />
                 <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>
             </div>
@@ -86,7 +86,7 @@
 <!-- TODO: à adapter selon la BDD -->
 <x-ui.card>
     <x-ui.field for="quartier" label="Quartier">
-        <x-ui.select id="quartier" name="quartier" @required(true) class="mt-3">
+        <x-ui.select id="quartier" name="quartier" required class="mt-3">
             @foreach ($quartiers as $quartier)
                 <option value="{{ $quartier->value }}" @selected(old('quartier', $quartierSlug) === $quartier->value)>{{ $quartier->label() }}</option>
             @endforeach

@@ -101,16 +101,16 @@
                             {{ mb_strtoupper(mb_substr($article->seller->name, 0, 1)) }}
                         </span>
                         <div class="min-w-0">
-                            <a href="{{ route('seller') }}" class="font-display font-semibold text-ink hover:text-terracotta-600">
+                            <span class="font-display font-semibold text-ink">
                                 {{ $article->seller->name }}
-                            </a>
+                            </span>
                             <p class="text-xs text-ink/60">
                                 {{ $article->seller->neighborhood ?? 'Quartier non renseigné' }}
                             </p>
                         </div>
-                        <a href="{{ route('seller') }}" class="ml-auto hidden shrink-0 text-sm font-semibold text-terracotta-600 hover:text-terracotta-700 sm:block">
+                        {{-- <a href="{{ route('seller') }}" class="ml-auto hidden shrink-0 text-sm font-semibold text-terracotta-600 hover:text-terracotta-700 sm:block">
                             Voir le profil <span aria-hidden="true">→</span>
-                        </a>
+                        </a> --}}
                     </div>
                     @can('update', $article)
 	                    <a href="{{ route('articles.edit', $article) }}" class="mt-4 inline-block rounded-xl border border-ink/15 bg-paper px-5 py-3 text-center text-sm font-semibold text-ink transition hover:border-terracotta-300 hover:text-terracotta-600">
@@ -144,7 +144,7 @@
 
 
     <!-- ============================ DANS LE MÊME QUARTIER ============================ -->
-    <!--
+    {{--
     <section class="mx-auto max-w-6xl px-4 py-12">
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -214,4 +214,5 @@
 
         </div>
     </section>
+--}}
 @endsection
