@@ -44,9 +44,9 @@
                 </div>
 
                 <!-- TODO: repasser ce bouton en type="submit" quand la route POST existera. -->
-                <button type="button" class="w-full rounded-xl bg-terracotta-500 px-6 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                <x-ui.button type="button" class="w-full">
                     Recevoir le lien de réinitialisation
-                </button>
+                </x-ui.button>
             </form>
 
             <!-- État de confirmation (affiché pour la démonstration) -->

@@ -2,15 +2,9 @@
 @section('title', "Accueil")
 @section("content")
     <!-- ============================ HERO ============================ -->
-    <section class="relative overflow-hidden">
-        <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-            <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-terracotta-100 blur-3xl opacity-70"></div>
-            <div class="absolute -left-20 top-40 h-64 w-64 rounded-full bg-sage-100 blur-3xl opacity-70"></div>
-        </div>
-
+    <section class="relative overflow-hidden before:absolute before:-right-24 before:-top-24 before:h-72 before:w-72 before:rounded-full before:bg-terracotta-100 before:blur-3xl before:opacity-70 before:pointer-events-none before:-z-10 after:absolute after:-left-20 after:top-40 after:h-64 after:w-64 after:rounded-full after:bg-sage-100 after:blur-3xl after:opacity-70 after:pointer-events-none after:-z-10">
         <div class="mx-auto max-w-6xl px-4 pb-14 pt-14 text-center lg:pb-20 lg:pt-24">
-            <p class="mx-auto inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink/70">
-                <span class="h-1.5 w-1.5 rounded-full bg-sage-500" aria-hidden="true"></span>
+            <p class="mx-auto inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink/70 before:h-1.5 before:w-1.5 before:rounded-full before:bg-sage-500">
                 Brocante communautaire · Quartier par quartier
             </p>
 
@@ -26,9 +20,9 @@
             <form action="{{ route('search') }}" method="get" class="mx-auto mt-8 flex max-w-2xl flex-col gap-2 rounded-2xl border border-ink/10 bg-paper p-2 shadow-soft sm:flex-row sm:rounded-full sm:items-center">
                 <label for="q" class="sr-only">Que cherches-tu&nbsp;?</label>
                 <input id="q" name="q" type="search" placeholder="Vélo, table, jeux de société…"
-                       class="w-full rounded-xl border-0 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:ring-0 sm:flex-1">
+                       class="w-full min-w-0 rounded-xl border-0 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:ring-0 sm:flex-1">
                 <label for="categorie" class="sr-only">Catégorie</label>
-                <select id="categorie" name="categorie[]" class="rounded-xl border-0 bg-cream px-3 py-3 text-sm text-ink/80 focus:ring-0">
+                <select id="categorie" name="categorie[]" class="w-full min-w-0 max-w-full rounded-xl border-0 bg-cream px-3 py-3 text-sm text-ink/80 focus:ring-0 sm:w-auto">
                     <option value="">Toutes catégories</option>
 
                     @foreach ($categories as $category)
@@ -112,24 +106,7 @@
             <!-- Carte annonce (modèle pour toutes les pages) -->
             @forelse($newArticles as $newArticle)
 
-                <a href="{{ route('articles.show', $newArticle) }}" class="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
-                    <div class="relative grid aspect-[4/3] place-items-center bg-sage-100 text-5xl" aria-hidden="true">🚲
-                        <span class="absolute left-3 top-3 rounded-full bg-paper/90 px-2.5 py-1 text-[11px] font-semibold text-ink/70">{{ $newArticle->category?->title }}</span>
-                    </div>
-                    <div class="flex flex-1 flex-col p-4">
-                        <div class="flex items-start justify-between gap-3">
-                            <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">{{ $newArticle->title }}</h3>
-                            <p class="shrink-0 font-semibold text-terracotta-600">{{ number_format((float) $newArticle->price, 0, ',', ' ') }}&nbsp;€</p>
-                        </div>
-                        <p class="mt-1 text-sm text-ink/60">{{ $newArticle->seller?->name }} · {{ $newArticle->location }}</p>
-                        <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">
-                            <span class="flex items-center gap-1">
-                                {{ $newArticle->condition->label() }}
-                            </span>
-                            <span>{{ $newArticle->published_at?->diffForHumans() ?? 'non publié' }}</span>
-                        </div>
-                    </div>
-                </a>
+                <x-ui.article-card :article="$newArticle" />
 
             @empty
                 <p class="col-span-full rounded-2xl border border-dashed border-ink/15 bg-paper p-10 text-center text-sm text-ink/60">

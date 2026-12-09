@@ -16,13 +16,15 @@ class SearchArticleRequest extends FormRequest
 
     public function rules(): array
     {
+        $quartiers = array_map(fn (Quartier $quartier) => $quartier->label(), Quartier::cases());
+
         return [
             "q" => ["nullable", "string", "max:255"],
             "categorie" => ["nullable", "array"],
-            "categorie.*" => ["nullable", "exists:categories,id"],
+            "categorie.*" => ["required", "uuid", "exists:categories,id"],
             "prix_min" => ["nullable", "numeric", "min:0"],
-            "prix_max" => ["nullable", "numeric", "min:0"],
-            "quartier" => ["nullable", "string"],
+            "prix_max" => ["nullable", "numeric", "min:0", "gte:prix_min"],
+            "quartier" => ["nullable", "string", Rule::in($quartiers)],
             "etat" => ["nullable", "array"],
             "etat.*" => [Rule::enum(ArticleCondition::class)],
             "tri" => ["nullable", "in:pertinence,prix"],

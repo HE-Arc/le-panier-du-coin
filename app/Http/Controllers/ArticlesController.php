@@ -66,11 +66,10 @@ class ArticlesController extends Controller
 
     public function create(): View{
         $categories = Category::query()->orderBy('title')->get();
+        $conditions = ArticleCondition::cases();
         $quartiers = Quartier::cases();
 
-        $conditions = ArticleCondition::cases();
-
-        return view('Articles.article_adding', compact('categories', 'quartiers', 'conditions'));
+        return view('Articles.article_adding', compact('categories', 'conditions', 'quartiers'));
     }
 
     //Ajout d'une annonce

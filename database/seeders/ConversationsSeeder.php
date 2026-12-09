@@ -11,7 +11,7 @@ use App\Models\Answer;
 use App\Models\Article;
 use App\Models\Conversation;
 use App\Models\Message;
-use App\Models\Request;
+use App\Models\ItemRequest;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -107,7 +107,7 @@ class ConversationsSeeder extends Seeder
         ];
 
         foreach ($answers as [$requestTitle, $proposer, $articleTitle, $comment]) {
-            $demande = Request::where('title', $requestTitle)->firstOrFail();
+            $demande = ItemRequest::where('title', $requestTitle)->firstOrFail();
             $article = $articleTitle ? Article::where('title', $articleTitle)->firstOrFail() : null;
 
             Answer::firstOrCreate(

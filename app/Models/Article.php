@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ArticleCondition;
 use App\Enums\ArticleStatus;
+use App\Enums\Quartier;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -112,7 +113,7 @@ class Article extends Model
     // Scope réutilisable : requête de recherche (filtres + tri).
     public function scopeForResearch(Builder $query, array $filters = [], string $sort = 'pertinence'): Builder
     {
-        $query->with(['category', 'seller'])
+        $query->with(['category', 'seller', 'primaryPicture'])
             ->where('status', 'available')
             ->filter($filters);
 
@@ -135,11 +136,7 @@ class Article extends Model
             ->filter(fn ($category) => $category->articles_count > 0)
             ->values();
 
-        $locations = static::query()
-            ->where('status', 'available')
-            ->distinct()
-            ->orderBy('location')
-            ->pluck('location');
+        $locations = collect(Quartier::cases())->map->label()->values();
 
         $priceRanges = static::query()
             ->where('status', 'available')

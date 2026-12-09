@@ -90,9 +90,8 @@
               class="mt-8 rounded-2xl border border-ink/10 bg-paper p-4 shadow-soft">
             @csrf
             <label for="body" class="sr-only">Ton message</label>
-            <textarea id="body" name="body" rows="3" required maxlength="2000"
-                      placeholder="Écris ta réponse…"
-                      class="w-full resize-y rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink/45 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">{{ old('body') }}</textarea>
+            <x-ui.textarea id="body" name="body" rows="3" required maxlength="2000"
+                      placeholder="Écris ta réponse…">{{ old('body') }}</x-ui.textarea>
             <div class="mt-3 flex items-center justify-between gap-3">
                 <a href="{{ route($dashboardRoute) }}" class="text-sm font-semibold text-ink/60 hover:text-ink">← Retour</a>
                 <button type="submit" class="rounded-xl bg-terracotta-500 px-5 py-2.5 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">

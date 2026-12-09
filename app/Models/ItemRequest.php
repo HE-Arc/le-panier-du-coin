@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Quartier;
 use App\Enums\RequestStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -24,9 +25,11 @@ use Illuminate\Support\Facades\DB;
     'target_date',
     'published_at',
 ])]
-class Request extends Model
+class ItemRequest extends Model
 {
     use HasFactory, HasUuids;
+
+    protected $table = 'requests';
 
     protected function casts(): array{
         return [
@@ -49,14 +52,13 @@ class Request extends Model
 
     // Récupération des réponses reçues
     public function answers(): HasMany{
-        return $this->hasMany(Answer::class);
-
+        return $this->hasMany(Answer::class, 'request_id');
     }
 
     // Récupération de tous les messages échangés au sujet de la demande
     public function messages(): HasManyThrough
     {
-        return $this->hasManyThrough(Message::class, Conversation::class);
+        return $this->hasManyThrough(Message::class, Conversation::class, 'request_id', 'conversation_id');
     }
 
     public function scopeFilter(Builder $query, array $filters): Builder{
@@ -93,7 +95,7 @@ class Request extends Model
     // Métadonnées pour les filtres de la page
     public static function listingMeta(): array{
         return [
-            'locations' => static::query()->distinct()->orderBy('location')->pluck('location'),
+            'locations' => collect(Quartier::cases())->map->label()->values(),
             'statuses' => RequestStatus::cases(),
             'budgets' => [30, 50, 100, 150],
         ];
@@ -102,7 +104,7 @@ class Request extends Model
     // Conversations ouvertes suite aux réponses à cette demande
     public function conversations(): HasMany
     {
-        return $this->hasMany(Conversation::class);
+        return $this->hasMany(Conversation::class, 'request_id');
     }
 
     // La demande accepte-t-elle encore des réponses ?

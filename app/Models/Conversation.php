@@ -32,7 +32,7 @@ class Conversation extends Model
 
     // Récupération de la demande à l'origine de la discussion (si elle part d'une réponse)
     public function request(): BelongsTo{
-        return $this->belongsTo(Request::class);
+        return $this->belongsTo(ItemRequest::class);
     }
 
     // Récupération des participants à la conversation

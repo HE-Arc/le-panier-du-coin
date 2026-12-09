@@ -70,9 +70,9 @@
                             </th>
                             <td class="px-4 py-3.5 font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</td>
                             <td class="px-4 py-3.5">
-                            <span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $statusBadges[$article->status->value] ?? '' }}">
+                            <x-ui.badge size="sm" :class="$statusBadges[$article->status->value] ?? ''">
                                 {{ $article->status->label() }}
-                            </span>
+                            </x-ui.badge>
                             </td>
                             <td class="px-4 py-3.5 text-ink/70">{{ $article->views }}</td>
                             <td class="px-4 py-3.5 text-ink/70">{{ $article->conversations->sum('messages_count') }}</td>
@@ -110,9 +110,9 @@
                             <p class="shrink-0 font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</p>
                         </div>
                         <p class="mt-2">
-                        <span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $statusBadges[$article->status->value] ?? '' }}">
+                        <x-ui.badge size="sm" :class="$statusBadges[$article->status->value] ?? ''">
                             {{ $article->status->label() }}
-                        </span>
+                        </x-ui.badge>
                         </p>
                         <dl class="mt-3 flex gap-5 text-sm text-ink/65">
                             <div><dt class="inline">Vues&nbsp;: </dt><dd class="inline font-semibold text-ink/80">{{ $article->views }}</dd></div>
@@ -176,9 +176,7 @@
 
 
         <!-- Se désinscrire -->
-        <section class="mx-auto mt-10 max-w-6xl rounded-2xl border border-terracotta-200 bg-terracotta-50 p-5">
-            <h2 class="font-display text-lg font-bold text-terracotta-800">Se désinscrire</h2>
-            <p class="mt-1 text-sm text-terracotta-700">Supprime définitivement ton compte.</p>
+        <x-ui.deletion-card title="Se désinscrire" description="Supprime définitivement ton compte." class="mx-auto mt-10 max-w-6xl">
             <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
                 @csrf
                 @method('DELETE')
@@ -190,9 +188,9 @@
                     <p class="mt-1 text-xs text-terracotta-600">{{ $message }}</p>
                     @enderror
                 </div>
-                <button type="submit" class="rounded-xl bg-terracotta-500 px-5 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                <x-ui.button size="sm">
                     Supprimer mon compte
-                </button>
+                </x-ui.button>
             </form>
-        </section>
+        </x-ui.deletion-card>
 @endsection
