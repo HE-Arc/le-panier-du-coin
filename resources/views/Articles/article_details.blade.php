@@ -108,9 +108,9 @@
                                 {{ $article->seller->neighborhood ?? 'Quartier non renseigné' }}
                             </p>
                         </div>
-                        {{-- <a href="{{ route('seller') }}" class="ml-auto hidden shrink-0 text-sm font-semibold text-terracotta-600 hover:text-terracotta-700 sm:block">
+                        <a href="{{ route('seller', $article->seller) }}" class="ml-auto hidden shrink-0 text-sm font-semibold text-terracotta-600 hover:text-terracotta-700 sm:block">
                             Voir le profil <span aria-hidden="true">→</span>
-                        </a> --}}
+                        </a>
                     </div>
                     @can('update', $article)
 	                    <a href="{{ route('articles.edit', $article) }}" class="mt-4 inline-block rounded-xl border border-ink/15 bg-paper px-5 py-3 text-center text-sm font-semibold text-ink transition hover:border-terracotta-300 hover:text-terracotta-600">

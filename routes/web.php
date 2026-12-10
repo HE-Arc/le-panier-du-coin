@@ -93,7 +93,8 @@ Route::get('/tableau-de-bord', [DashboardController::class, 'buyer'])
 Route::get('/tableau-de-bord/vendeur', [DashboardController::class, 'seller'])
     ->middleware('auth')
     ->name('dashboard.seller');
-Route::get('/profil-vendeur', [SellerProfileController::class, 'show'])
+Route::get('/profil-vendeur/{user}', [SellerProfileController::class, 'show'])
+    ->whereUuid('user')
     ->name('seller');
 
 //--------------------------------------- Routes pour la messagerie/conversation ---------------------------------------
