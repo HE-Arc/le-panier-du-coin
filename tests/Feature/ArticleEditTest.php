@@ -5,10 +5,12 @@ namespace Tests\Feature;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ArticleEditTest extends TestCase
 {
+    use RefreshDatabase;
     public function test_guest_is_redirected_to_login(): void
     {
         $article = $this->makeArticle(User::factory()->create());

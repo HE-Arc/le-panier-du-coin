@@ -142,7 +142,7 @@
                     @auth
                         <li><a href="{{ route('articles.create') }}" class="hover:text-terracotta-600">Publier une annonce</a></li>
                         <li><a href="{{ route('dashboard.buyer') }}" class="hover:text-terracotta-600">Mon tableau de bord</a></li>
-                        {{-- <li><a href="{{ route('seller') }}" class="hover:text-terracotta-600">Profil &amp; réputation</a></li> --}}
+                        <li><a href="{{ route('seller', auth()->user()) }}" class="hover:text-terracotta-600">Profil &amp; réputation</a></li>
                     @endauth
                 </ul>
             </nav>

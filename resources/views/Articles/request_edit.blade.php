@@ -1,10 +1,6 @@
 @extends("layout.app")
 @section('title', "Gérer la demande")
 @section("content")
-    @php
-        $itemRequest = $demande;
-    @endphp
-
         <!-- ============================ TÊTE DE FORMULAIRE ============================ -->
     <section class="border-b border-ink/10 bg-paper">
         <div class="mx-auto max-w-3xl px-4 py-8 sm:py-10">
@@ -19,7 +15,7 @@
                     <h1 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Gérer la demande</h1>
                     <p class="mt-2 text-sm text-ink/65">Mets à jour les informations de «&nbsp;{{ $demande->title }}&nbsp;».</p>
                 </div>
-                <span class="rounded-full px-3 py-1.5 text-xs font-semibold {{ $demande->status->badgeClasses() }}">{{ $demande->status->label() }}</span>
+                <x-ui.badge :class="$demande->status->badgeClasses()">{{ $demande->status->label() }}</x-ui.badge>
             </div>
         </div>
     </section>
@@ -48,7 +44,7 @@
             </fieldset>
 
             @include('Articles.partials.request-fields', [
-                'itemRequest' => $itemRequest,
+                'itemRequest' => $demande,
                 'categories' => $categories,
                 'quartiers' => $quartiers,
                 'quartierValue' => $quartierSlug,
@@ -76,9 +72,7 @@
                 <h2 class="font-display text-lg font-bold text-terracotta-800">Supprimer la demande</h2>
                 <p class="mt-1 text-sm text-terracotta-700">La demande et ses réponses seront définitivement supprimées.</p>
             </div>
-            <button type="submit" class="shrink-0 rounded-xl bg-terracotta-500 px-5 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
-                Supprimer
-            </button>
+            <x-ui.button size="sm" class="shrink-0">Supprimer</x-ui.button>
         </form>
         @endcan
     </section>

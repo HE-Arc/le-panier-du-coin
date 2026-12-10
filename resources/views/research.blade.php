@@ -4,18 +4,13 @@
     <!-- ============================ TÊTE DE PAGE ============================ -->
     <section class="border-b border-ink/10 bg-paper">
         <div class="mx-auto max-w-6xl px-4 py-8 sm:py-10">
-            <nav aria-label="Fil d'Ariane" class="text-xs text-ink/55">
-                <ol class="flex flex-wrap items-center gap-1.5">
-                    <li><a href="{{ route('home') }}" class="hover:text-terracotta-600">Accueil</a></li>
-                    <li aria-hidden="true">›</li>
-                    <li aria-current="page" class="font-semibold text-ink/75">Annonces</li>
-                </ol>
-            </nav>
+            <x-ui.breadcrumb size="xs" :items="[
+                ['label' => 'Accueil', 'url' => route('home')],
+                ['label' => 'Annonces'],
+            ]" />
 
             <h1 class="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Recherche d'annonces</h1>
 
-            <!--TODO: à adapter les filtre selon la bdd-->
-            <!-- Rechercher => barre de recherche faire query simple -->
             <form action="{{ route('search') }}" method="get" class="mt-5 flex max-w-2xl flex-col gap-2 sm:flex-row">
                 <label for="q" class="sr-only">Que cherches-tu&nbsp;?</label>
                 <input id="q" name="q" type="search" value="{{ request('q') }}"
@@ -44,7 +39,6 @@
                     <a href="{{ route('search') }}" class="text-xs font-semibold text-terracotta-600 hover:text-terracotta-700">Réinitialiser</a>
                 </div>
 
-                <!--TODO: Appliquer de filtre dynamique selon les selection de l'utilisateur????-->
                 <form action="{{ route('search') }}" method="get" class="mt-5 space-y-6">
                     <input type="hidden" name="q" value="{{ request('q') }}">
                     <input type="hidden" name="tri" value="{{ request('tri', 'pertinence') }}">
@@ -127,7 +121,6 @@
                             pour «&nbsp;{{ request('q') }}&nbsp;»
                         @endif
                     </p>
-                    <!--TODO: applique des filtre (controleur ->model ->controleur -> view) -->
                     <form action="{{ route('search') }}" method="get" class="flex items-center gap-2">
                         <input type="hidden" name="q" value="{{ request('q') }}">
                         <label for="tri" class="text-sm text-ink/60">Trier par</label>

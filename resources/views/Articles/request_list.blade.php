@@ -124,10 +124,7 @@
         </ul>
 
         @if ($demandes->hasMorePages())
-            <a href="{{ request()->fullUrlWithQuery(['nombre' => $nombreSuivant, 'page' => null]) }}"
-               class="mt-8 mx-auto block w-fit rounded-xl border border-ink/15 bg-paper px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream">
-                Charger plus de demandes
-            </a>
+            <x-ui.button variant="secondary" :href="request()->fullUrlWithQuery(['nombre' => $nombreSuivant, 'page' => null])" class="mt-8 mx-auto block w-fit hover:bg-cream">Charger plus de demandes</x-ui.button>
         @endif
     </section>
 @endsection
