@@ -27,21 +27,21 @@ Route::get('/annonces/creer', [ArticlesController::class, 'create'])
     ->middleware('auth')
     ->name('articles.create');
 Route::post('/annonces', [ArticlesController::class, 'store'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:write'])
     ->name('articles.store');
 Route::get('/annonces/{article}/editer', [ArticlesController::class, 'edit'])
     ->middleware('auth')
     ->whereUuid('article')
     ->name('articles.edit');
 Route::put('/annonces/{article}', [ArticlesController::class, 'update'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:write'])
     ->whereUuid('article')
     ->name('articles.update');
 Route::get('/annonces/{article}', [ArticlesController::class, 'details'])
     ->whereUuid('article')
     ->name('articles.show');
 Route::delete('/annonces/{article}', [ArticlesController::class, 'destroy'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:write'])
     ->whereUuid('article')
     ->name('articles.destroy');
 Route::get('/recherche', [ArticlesController::class, 'search'])->name('search');
@@ -53,18 +53,18 @@ Route::get('/demandes/creer', [RequestsController::class, 'create'])
     ->middleware('auth')
     ->name('requests.create');
 Route::post('/demandes', [RequestsController::class, 'store'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:write'])
     ->name('requests.store');
 Route::get('/demandes/{demande}/editer', [RequestsController::class, 'edit'])
     ->middleware('auth')
     ->whereUuid('demande')
     ->name('requests.edit');
 Route::put('/demandes/{demande}', [RequestsController::class, 'update'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:write'])
     ->whereUuid('demande')
     ->name('requests.update');
 Route::delete('/demandes/{demande}', [RequestsController::class, 'destroy'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:write'])
     ->whereUuid('demande')
     ->name('requests.destroy');
 
@@ -72,10 +72,12 @@ Route::delete('/demandes/{demande}', [RequestsController::class, 'destroy'])
 Route::get('/connexion', [AuthenticatedSessionController::class, 'create'])
     ->name('login');
 Route::post('/connexion', [AuthenticatedSessionController::class, 'store'])
+    ->middleware('throttle:auth')
     ->name('login.store');
 Route::get('/inscription', [RegisteredUserController::class, 'create'])
     ->name('register');
 Route::post('/inscription', [RegisteredUserController::class, 'store'])
+    ->middleware('throttle:auth')
     ->name('register.store');
 Route::post('/deconnexion', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
@@ -83,7 +85,7 @@ Route::post('/deconnexion', [AuthenticatedSessionController::class, 'destroy'])
 Route::get('/mot-de-passe-oublie', [ForgotPasswordController::class, 'create'])
     ->name('password.request');
 Route::delete('/compte', [ProfileController::class, 'destroy'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:write'])
     ->name('profile.destroy');
 
 //----------------------------------------- Routes pour la gestion utilisateur -----------------------------------------
@@ -103,14 +105,14 @@ Route::get('/messages/{conversation}', [ConversationsController::class, 'show'])
     ->whereUuid('conversation')
     ->name('conversations.show');
 Route::post('/messages/{conversation}', [ConversationsController::class, 'reply'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:message'])
     ->whereUuid('conversation')
     ->name('conversations.reply');
 Route::post('/annonces/{article}/contacter', [ConversationsController::class, 'contact'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:message'])
     ->whereUuid('article')
     ->name('articles.contact');
 Route::post('/demandes/{demande}/contacter', [ConversationsController::class, 'contactRequest'])
-    ->middleware('auth')
+    ->middleware(['auth', 'throttle:message'])
     ->whereUuid('demande')
     ->name('requests.contact');

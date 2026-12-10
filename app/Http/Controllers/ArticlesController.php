@@ -54,9 +54,11 @@ class ArticlesController extends Controller
     public function details(Request $request, Article $article): View{
 
         // Le propriétaire ne gonfle pas son propre compteur de vues.
-        if ($request->user()?->id !== $article->seller_id) {
+        // Une même session ne compte qu'une seule vue par annonce (anti-reload).
+        if ($request->user()?->id !== $article->seller_id && !session()->has('viewed_article_'.$article->id)) {
             $article->increment('views');
             $article->articleViews()->create();
+            session()->put('viewed_article_'.$article->id, true);
         }
 
         $article->load(['category', 'seller', 'pictures', 'primaryPicture']);

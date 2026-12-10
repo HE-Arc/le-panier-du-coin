@@ -108,8 +108,42 @@ class ArticleEditTest extends TestCase
         $this->assertSame(1, $article->fresh()->views);
 
         // Un autre utilisateur connecté incrémente le compteur.
+        // La session de test doit être vidée pour simuler un visiteur distinct.
+        $this->flushSession();
         $this->actingAs(User::factory()->create())->get(route('articles.show', $article))->assertOk();
         $this->assertSame(2, $article->fresh()->views);
+    }
+
+    public function test_reloading_article_page_counts_one_view_per_session(): void
+    {
+        $article = $this->makeArticle(User::factory()->create());
+        $initialViews = $article->views;
+
+        // Deux chargements dans la même session ne comptent qu'une seule vue.
+        $this->get(route('articles.show', $article))->assertOk();
+        $this->get(route('articles.show', $article))->assertOk();
+        $this->assertSame($initialViews + 1, $article->fresh()->views);
+        $this->assertDatabaseCount('article_views', 1);
+
+        // Une nouvelle session compte une vue supplémentaire.
+        $this->flushSession();
+        $this->get(route('articles.show', $article))->assertOk();
+        $this->assertSame($initialViews + 2, $article->fresh()->views);
+        $this->assertDatabaseCount('article_views', 2);
+    }
+
+    public function test_each_article_is_deduped_independently_within_a_session(): void
+    {
+        $seller = User::factory()->create();
+        $first = $this->makeArticle($seller);
+        $second = $this->makeArticle($seller);
+
+        $this->get(route('articles.show', $first))->assertOk();
+        $this->get(route('articles.show', $second))->assertOk();
+
+        $this->assertSame(1, $first->fresh()->views);
+        $this->assertSame(1, $second->fresh()->views);
+        $this->assertDatabaseCount('article_views', 2);
     }
 
     private function makeArticle(User $seller): Article
