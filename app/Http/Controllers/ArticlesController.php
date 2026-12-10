@@ -34,9 +34,10 @@ class ArticlesController extends Controller
     }
 
     public function search(SearchArticleRequest $request): View{
-        $tri = $request->input('tri','pertinence');
+        $validated = $request->validated();
+        $tri = $validated['tri'] ?? 'pertinence';
 
-        $articles = Article::forResearch($request->all(), $tri)
+        $articles = Article::forResearch($validated, $tri)
             ->paginate(9)
             ->withQueryString();
 
