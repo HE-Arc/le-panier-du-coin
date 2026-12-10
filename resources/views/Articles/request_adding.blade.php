@@ -44,7 +44,7 @@
             ])
 
             <!-- Contact -->
-            <div class="flex items-start gap-3 rounded-2xl border border-ink/10 bg-paper p-5 shadow-soft sm:p-6">
+            <x-ui.card class="flex items-start gap-3">
                 <span class="text-sage-600" aria-hidden="true">✉</span>
                 <div>
                     <p class="text-sm font-semibold text-ink">Les réponses arrivent dans ton tableau de bord</p>
@@ -52,10 +52,10 @@
                         Tes coordonnées restent privées&nbsp;: tu vois les propositions dans «&nbsp;Mes demandes&nbsp;» et tu discutes avec les vendeurs via la messagerie du site.
                     </p>
                 </div>
-            </div>
+            </x-ui.card>
 
             <!-- Actions -->
-            <div class="rounded-2xl border border-ink/10 bg-paper p-5 shadow-soft sm:p-6">
+            <x-ui.card>
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <x-ui.button type="submit">Publier la demande</x-ui.button>
                     <x-ui.button variant="secondary" :href="route('requests.index')">Annuler</x-ui.button>
@@ -64,7 +64,7 @@
                     <span class="text-sage-600" aria-hidden="true">✓</span>
                     Tu pourras la modifier ou la supprimer depuis ton tableau de bord.
                 </p>
-            </div>
+            </x-ui.card>
 
         </form>
     </section>
