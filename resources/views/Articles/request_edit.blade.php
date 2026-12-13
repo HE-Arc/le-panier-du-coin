@@ -1,10 +1,6 @@
 @extends("layout.app")
 @section('title', "Gérer la demande")
 @section("content")
-    @php
-        $itemRequest = $demande;
-    @endphp
-
         <!-- ============================ TÊTE DE FORMULAIRE ============================ -->
     <section class="border-b border-ink/10 bg-paper">
         <div class="mx-auto max-w-3xl px-4 py-8 sm:py-10">
@@ -19,7 +15,7 @@
                     <h1 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Gérer la demande</h1>
                     <p class="mt-2 text-sm text-ink/65">Mets à jour les informations de «&nbsp;{{ $demande->title }}&nbsp;».</p>
                 </div>
-                <span class="rounded-full px-3 py-1.5 text-xs font-semibold {{ $demande->status->badgeClasses() }}">{{ $demande->status->label() }}</span>
+                <x-ui.badge :class="$demande->status->badgeClasses()">{{ $demande->status->label() }}</x-ui.badge>
             </div>
         </div>
     </section>
@@ -47,7 +43,7 @@
             </fieldset>
 
             @include('Articles.partials.request-fields', [
-                'itemRequest' => $itemRequest,
+                'itemRequest' => $demande,
                 'categories' => $categories,
                 'quartiers' => $quartiers,
                 'quartierValue' => $quartierSlug,

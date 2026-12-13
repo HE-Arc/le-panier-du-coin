@@ -8,15 +8,11 @@
         <!-- ============================ EN-TÊTE DE LA DISCUSSION ============================ -->
     <section class="border-b border-ink/10 bg-paper">
         <div class="mx-auto max-w-3xl px-4 py-6 sm:py-8">
-            <nav aria-label="Fil d'Ariane" class="text-xs text-ink/55">
-                <ol class="flex flex-wrap items-center gap-1.5">
-                    <li><a href="{{ route('home') }}" class="hover:text-terracotta-600">Accueil</a></li>
-                    <li aria-hidden="true">›</li>
-                    <li><a href="{{ route($dashboardRoute) }}" class="hover:text-terracotta-600">Tableau de bord</a></li>
-                    <li aria-hidden="true">›</li>
-                    <li aria-current="page" class="font-semibold text-ink/75">Discussion</li>
-                </ol>
-            </nav>
+            <x-ui.breadcrumb size="xs" :items="[
+                ['label' => 'Accueil', 'url' => route('home')],
+                ['label' => 'Tableau de bord', 'url' => route($dashboardRoute)],
+                ['label' => 'Discussion'],
+            ]" />
 
             <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex min-w-0 items-center gap-3">

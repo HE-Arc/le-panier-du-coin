@@ -212,9 +212,9 @@
                     </p>
                 </div>
                 <div class="mt-6">
-                    {{-- <a href="{{ route('seller')}}" class="inline-flex items-center gap-2 rounded-xl bg-paper px-5 py-2.5 text-sm font-semibold text-sage-800 transition hover:bg-cream">
+                    <a href="{{ route('seller', $testimonial->reviewee) }}" class="inline-flex items-center gap-2 rounded-xl bg-paper px-5 py-2.5 text-sm font-semibold text-sage-800 transition hover:bg-cream">
                         Voir un profil vendeur <span aria-hidden="true">→</span>
-                    </a>--}}
+                    </a>
                 </div>
             </div>
         </section>

@@ -3,11 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PageRoutesTest extends TestCase
 {
+    use RefreshDatabase;
     #[DataProvider('pageProvider')]
     public function test_page_is_reachable(string $path): void
     {
@@ -17,6 +19,13 @@ class PageRoutesTest extends TestCase
         }
 
         $this->get($path)->assertOk();
+    }
+
+    public function test_seller_profile_is_reachable(): void
+    {
+        $seller = User::factory()->create();
+
+        $this->get('/profil-vendeur/'.$seller->id)->assertOk();
     }
 
     public function test_buyer_dashboard_only_shows_buyer_content(): void
@@ -54,7 +63,6 @@ class PageRoutesTest extends TestCase
             'mot de passe oublie' => ['/mot-de-passe-oublie'],
             'tableau de bord acheteur' => ['/tableau-de-bord'],
             'tableau de bord vendeur' => ['/tableau-de-bord/vendeur'],
-            'profil vendeur' => ['/profil-vendeur'],
             'qui sommes nous' => ['/qui-sommes-nous'],
             'conditions utilisation' => ['/conditions-utilisation'],
         ];

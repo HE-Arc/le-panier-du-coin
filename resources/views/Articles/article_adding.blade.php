@@ -9,11 +9,9 @@
                 ['label' => 'Publier une annonce'],
             ]" />
 
-            <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
-                <div>
-                    <h1 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Publier une annonce</h1>
-                    <p class="mt-2 text-sm text-ink/65">Tes coordonnées seront visibles par les acheteurs.</p>
-                </div>
+            <div class="mt-3">
+                <h1 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Publier une annonce</h1>
+                <p class="mt-2 text-sm text-ink/65">Tes coordonnées seront visibles par les acheteurs.</p>
             </div>
         </div>
     </section>

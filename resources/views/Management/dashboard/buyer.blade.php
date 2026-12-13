@@ -94,7 +94,7 @@
                                     · {{ $demande->answers_count }} {{ Str::plural('réponse', $demande->answers_count) }}
                                 </p>
                             </div>
-                            <span class="rounded-full bg-sage-100 px-2.5 py-1 text-xs font-semibold text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</span>
+                            <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</x-ui.badge>
                         </div>
                         <div class="mt-4 flex flex-wrap gap-3">
                             <a href="{{ route('requests.edit', $demande) }}" class="rounded-xl bg-sage-500 px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-sage-600">Gérer</a>
