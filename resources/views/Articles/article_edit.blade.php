@@ -44,6 +44,15 @@
                 <x-ui.button variant="secondary" :href="route('dashboard.seller')" class="sm:flex-1">Annuler</x-ui.button>
             </div>
         </form>
+        @can('delete', $article)
+            <x-ui.deletion-card title="Supprimer l'annonce" description="L'annonce, ses photos et ses conversations seront définitevement supprimées." class="mt-8">
+                <form method="POST" action="{{route('articles.destroy',$article)}}" class="mt-4" onsubmit="return confirm('Supprimer définitivement cette annonce ? Cette action est irréversible')">
+                    @csrf
+                    @method('DELETE')
+                    <x-ui.button size="sm"> Supprimer l'annonce</x-ui.button>
+                </form>
+            </x-ui.deletion-card>
+        @endcan
     </section>
 <!-- SCRIPTS -->
 @push('scripts')
