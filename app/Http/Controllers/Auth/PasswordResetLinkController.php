@@ -16,10 +16,10 @@ class PasswordResetLinkController extends Controller
         ]);
         $status = Password::sendResetLink($request->only("email"));
 
-        if ($status === Password::RESET_THROTTLED) {
-            back()->withErrors(["email" => [$status]]);
-        }
-
-        return back()->with("status", "passwords.sent");
+        return $status === Password::RESET_THROTTLED
+            ? back()
+                ->withInput($request->only("email"))
+                ->withErrors(["email" => [__($status)]])
+            : back()->with("status", __("passwords.sent"));
     }
 }

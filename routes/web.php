@@ -11,8 +11,6 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SellerProfileController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RequestsController;
-use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
-use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ConversationsController;
 
@@ -89,7 +87,7 @@ Route::post('/deconnexion', [AuthenticatedSessionController::class, 'destroy'])
 Route::get('/mot-de-passe-oublie', [ForgotPasswordController::class, 'create'])
     ->name('password.request');
 Route::post('/mot-de-passe-oublie', [PasswordResetLinkController::class, 'store'])
-    ->middleware([RedirectIfAuthenticated::class, ThrottleRequests::class.':3,1'])
+    ->middleware(['guest', 'throttle:auth'])
     ->name('password.email');
 Route::get('/reinitialiser-mot-de-passe/{token}', [NewPasswordController::class, 'create'])
     ->middleware('guest')
