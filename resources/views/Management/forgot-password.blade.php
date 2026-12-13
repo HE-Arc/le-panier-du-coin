@@ -21,11 +21,13 @@
             </p>
         </div>
 
-        @if(session('status'))
-            <p>Si le compte existe, le lien de réinitialisation envoyé !</p>
+        @if (session('status'))
+            <x-ui.alert class="mb-6">
+                Si un compte existe pour cette adresse, un lien de réinitialisation vient d'être envoyé.
+            </x-ui.alert>
         @endif
         <!-- Carte de réinitialisation -->
-        <div class="rounded-3xl border border-ink/10 bg-paper p-6 shadow-soft sm:p-8">
+        <x-ui.auth-card>
             <span class="grid h-11 w-11 place-items-center rounded-xl bg-sage-100 text-sage-600" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
                     <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
@@ -38,19 +40,16 @@
                 nous t'enverrons un lien pour choisir un nouveau mot de passe.
             </p>
 
+            <x-form-errors />
+
             <form method="POST" action="{{route('password.email')}}" class="mt-6 space-y-5">
                 @csrf
-                <div>
-                    <label for="email" class="mb-1.5 block text-sm font-semibold text-ink">Adresse e-mail</label>
-                    <input id="email" name="email" type="email" required autocomplete="email" placeholder="camille@exemple.fr"
-                        value="{{old('email')}}"
-                        class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
+                <x-ui.field for="email" label="Adresse e-mail" size="sm">
+                    <x-ui.input id="email" name="email" type="email" required autocomplete="email" placeholder="camille@exemple.fr" value="{{ old('email') }}" class="mt-1.5" />
                     @error('email')
-                        <p>
-                            {{$message}}
-                        </p>
+                        <p class="mt-1 text-xs text-terracotta-600">{{ $message }}</p>
                     @enderror
-                </div>
+                </x-ui.field>
 
                 <x-ui.button type="submit" class="w-full">
                     Recevoir le lien de réinitialisation
@@ -62,7 +61,7 @@
                     <span aria-hidden="true">←</span> Retour à la connexion
                 </a>
             </p>
-        </div>
+        </x-ui.auth-card>
 
         <p class="mt-6 text-center text-sm">
             <a href="{{ route('home') }}" class="font-semibold text-ink/60 hover:text-terracotta-600">Retour à l'accueil</a>
