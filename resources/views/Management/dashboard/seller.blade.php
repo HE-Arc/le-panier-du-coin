@@ -81,7 +81,7 @@
                                 <span class="mx-1 text-ink/25" aria-hidden="true">·</span>
                                 <a href="{{ route('articles.edit', $article) }}" class="font-semibold text-ink/70 hover:text-ink">Éditer</a>
                                 <form method="POST" action="{{ route('articles.destroy', $article) }}" class="inline"
-                                      onsubmit="return confirm('Supprimer définitivement cette annonce ?')">
+                                        onsubmit="return confirm('Supprimer définitivement cette annonce ? Cette action est irréversible.')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="font-semibold text-ink/70 hover:text-ink">Supprimer</button>
@@ -120,6 +120,11 @@
                         </dl>
                         <a href="{{ route('articles.show', $article) }}" class="mt-3 inline-block rounded-xl border border-ink/15 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/30">Voir l'annonce</a>
                         <a href="{{ route('articles.edit', $article) }}" class="mt-3 ml-2 inline-block rounded-xl border border-ink/15 px-4 py-2 text-sm font-semibold text-ink/70 transition hover:border-ink/30 hover:text-ink">Éditer</a>
+                        <form method="POST" action="{{route('articles.destroy', $article)}}" class="mt-3 ml-2 inline-block" onsubmit="return confirm('Supprimer définitevement cette annonce ? Cette action est irréversible.')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="rounded-xl border border-terracotta-200 px-4 py-2 text-sm font-semibold text-terracotta-600 transition hover:bg-terracotta-50">Supprimer</button>
+                        </form>
                     </li>
                 @empty
                     <li class="rounded-2xl border border-dashed border-ink/15 bg-paper p-6 text-center text-sm text-ink/60">
@@ -177,7 +182,7 @@
 
         <!-- Se désinscrire -->
         <x-ui.deletion-card title="Se désinscrire" description="Supprime définitivement ton compte." class="mx-auto mt-10 max-w-6xl">
-            <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" onsubmit="return confirm('Supprimer définitivement ton compte, tes annonces et tes demandes ? Cette action est irréversible.')">
                 @csrf
                 @method('DELETE')
                 <div class="flex-1">
