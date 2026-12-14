@@ -50,7 +50,7 @@
             <div class="mt-3 flex min-w-0 items-stretch">
                 <x-ui.input id="prix" name="prix" type="number" inputmode="decimal" min="0" step="0.01" required value="{{ old('prix', $article ? (float) $article->price : null) }}"
                             placeholder="0" rounded="l" />
-                <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>
+                <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">CHF</span>
             </div>
         </x-ui.field>
 

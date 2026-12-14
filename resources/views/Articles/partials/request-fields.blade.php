@@ -44,7 +44,7 @@
                     rounded="l"
                     :value="old('budget', $itemRequest ? (float) $itemRequest->budget : null)"
                     :placeholder="$budgetPlaceholder" />
-                <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>
+                <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">CHF</span>
             </div>
         </x-ui.field>
 

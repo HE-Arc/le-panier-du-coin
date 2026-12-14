@@ -168,7 +168,7 @@
                 <div class="flex flex-1 flex-col p-4">
                     <div class="flex items-start justify-between gap-3">
                         <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">Tabouret de bar en bois</h3>
-                        <p class="shrink-0 font-semibold text-terracotta-600">15&nbsp;€</p>
+                        <p class="shrink-0 font-semibold text-terracotta-600">15&nbsp;CHF</p>
                     </div>
                     <p class="mt-1 text-sm text-ink/60">Camille · Quartier des Tilleuls</p>
                     <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">
@@ -185,7 +185,7 @@
                 <div class="flex flex-1 flex-col p-4">
                     <div class="flex items-start justify-between gap-3">
                         <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">Romans jeunesse (lot de 12)</h3>
-                        <p class="shrink-0 font-semibold text-terracotta-600">8&nbsp;€</p>
+                        <p class="shrink-0 font-semibold text-terracotta-600">8&nbsp;CHF</p>
                     </div>
                     <p class="mt-1 text-sm text-ink/60">Inès · Quartier des Tilleuls</p>
                     <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">
@@ -202,7 +202,7 @@
                 <div class="flex flex-1 flex-col p-4">
                     <div class="flex items-start justify-between gap-3">
                         <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">Cache-pots en terre cuite (x3)</h3>
-                        <p class="shrink-0 font-semibold text-terracotta-600">12&nbsp;€</p>
+                        <p class="shrink-0 font-semibold text-terracotta-600">12&nbsp;CHF</p>
                     </div>
                     <p class="mt-1 text-sm text-ink/60">Karim · Quartier des Tilleuls</p>
                     <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">

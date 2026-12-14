@@ -11,7 +11,7 @@ class Money
     $amount = (float)$amount;
     $decimals = floor($amount) == $amount ? 0 : 2;
 
-    return number_format($amount, $decimals, ',',' ')."\u{00A0} CHF";
+    return number_format($amount, $decimals, ',',' ')."\u{00A0}CHF";
     }
 
 }

@@ -59,7 +59,7 @@
                     <select id="budget" name="budget" class="mt-2 w-full min-w-0 rounded-xl border border-ink/15 bg-cream px-3 py-2.5 text-sm text-ink/80 focus:border-terracotta-400 focus:ring-terracotta-400">
                         <option value="">Peu importe</option>
                         @foreach ($budgets as $budget)
-                            <option value="{{ $budget }}" @selected((string) request('budget') === (string) $budget)>Moins de {{ $budget }} €</option>
+                            <option value="{{ $budget }}" @selected((string) request('budget') === (string) $budget)>Moins de {{ $budget }} CHF</option>
                         @endforeach
                     </select>
                 </div>
