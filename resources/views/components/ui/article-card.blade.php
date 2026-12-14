@@ -12,7 +12,7 @@
     <div class="flex flex-1 flex-col p-4">
         <div class="flex items-start justify-between gap-3">
             <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">{{ $article->title }}</h3>
-            <p class="shrink-0 font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</p>
+            <p class="shrink-0 font-semibold text-terracotta-600">@money($article->price)</p>
         </div>
         <p class="mt-1 text-sm text-ink/60">{{ $article->seller?->name }} · {{ $article->location }}</p>
         <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">

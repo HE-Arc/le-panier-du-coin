@@ -33,6 +33,6 @@ class RegisteredUserController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route('home'))->with('success', 'Bienvenu.e,'.$user->name.' ! Ton compte est crée.');
     }
 }

@@ -40,11 +40,11 @@
     <div class="{{ $showHelp ? 'mt-4 ' : '' }}grid gap-5 sm:grid-cols-2">
         <x-ui.field for="budget" label="Budget maximum" :hint="$hintBudget" :size="$labelSize">
             <div class="{{ $inputMargin }} flex min-w-0 items-stretch">
-                <x-ui.input id="budget" name="budget" type="number" inputmode="numeric" min="0" step="1" required
+                <x-ui.input id="budget" name="budget" type="number" inputmode="decimal" min="0" step="0.01" required
                     rounded="l"
                     :value="old('budget', $itemRequest ? (float) $itemRequest->budget : null)"
                     :placeholder="$budgetPlaceholder" />
-                <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">€</span>
+                <span class="grid place-items-center rounded-r-xl border border-l-0 border-ink/15 bg-cream px-4 text-sm font-semibold text-ink/60" aria-hidden="true">CHF</span>
             </div>
         </x-ui.field>
 

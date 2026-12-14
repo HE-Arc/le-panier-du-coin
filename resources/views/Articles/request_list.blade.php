@@ -59,7 +59,7 @@
                     <select id="budget" name="budget" class="mt-2 w-full min-w-0 rounded-xl border border-ink/15 bg-cream px-3 py-2.5 text-sm text-ink/80 focus:border-terracotta-400 focus:ring-terracotta-400">
                         <option value="">Peu importe</option>
                         @foreach ($budgets as $budget)
-                            <option value="{{ $budget }}" @selected((string) request('budget') === (string) $budget)>Moins de {{ $budget }} €</option>
+                            <option value="{{ $budget }}" @selected((string) request('budget') === (string) $budget)>Moins de {{ $budget }} CHF</option>
                         @endforeach
                     </select>
                 </div>
@@ -94,7 +94,7 @@
                         </p>
                     </div>
                     <div class="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-                        <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</x-ui.badge>
+                        <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget @money($demande->budget)</x-ui.badge>
                         <x-ui.badge size="sm" :class="$demande->status->badgeClasses()">{{ $demande->status->label() }}</x-ui.badge>
                         @if ($demande->isContactable())
                             @auth

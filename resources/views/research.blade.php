@@ -60,7 +60,7 @@
 
                     <!-- Prix -->
                     <fieldset>
-                        <legend class="text-xs font-bold uppercase tracking-[0.12em] text-ink/50">Prix (€)</legend>
+                        <legend class="text-xs font-bold uppercase tracking-[0.12em] text-ink/50">Prix (CHF)</legend>
                         <div class="mt-3 grid grid-cols-2 gap-3">
                             <div class="min-w-0">
                                 <label for="prix-min" class="block text-sm text-ink/70">Min.</label>

@@ -22,7 +22,6 @@
 
     <!-- ============================ FORMULAIRE ============================ -->
     <section class="mx-auto max-w-3xl px-4 py-8">
-        <x-form-errors />
         <form method="POST" action="{{ route('requests.update', $demande) }}" class="space-y-6">
             @csrf
             @method('PUT')
@@ -63,17 +62,13 @@
 
         <!-- ---------- Suppression ---------- -->
         @can('delete', $demande)
-        <form method="POST" action="{{ route('requests.destroy', $demande) }}"
-              onsubmit="return confirm('Supprimer définitivement cette demande ?')"
-              class="mt-8 flex flex-col gap-3 rounded-2xl border border-terracotta-200 bg-terracotta-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-            @csrf
-            @method('DELETE')
-            <div>
-                <h2 class="font-display text-lg font-bold text-terracotta-800">Supprimer la demande</h2>
-                <p class="mt-1 text-sm text-terracotta-700">La demande et ses réponses seront définitivement supprimées.</p>
-            </div>
-            <x-ui.button size="sm" class="shrink-0">Supprimer</x-ui.button>
-        </form>
+        <x-ui.deletion-card title="Supprimer la demande" description="La demande et ses réponses seront définitvement supprimées." class="mt-8">
+            <form method="POST" action="{{route('requests.destroy',$demande)}}" class="mt-4" onsubmit="return confirm('Supprimer définitivement cette demande ? Cette action est irréversible.')">
+                @csrf
+                @method('DELETE')
+                <x-ui.button size="sm">Supprimer la demande</x-ui.button>
+            </form>
+        </x-ui.deletion-card>
         @endcan
     </section>
 @endsection

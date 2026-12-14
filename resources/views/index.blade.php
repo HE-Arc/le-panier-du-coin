@@ -143,7 +143,7 @@
                         <li class="rounded-2xl border border-ink/10 bg-cream p-4 sm:p-5">
                             <div class="flex items-start justify-between gap-3">
                                 <h3 class="font-display font-semibold text-ink">{{ $selectionRequest->title }}</h3>
-                                <span class="shrink-0 rounded-full bg-sage-100 px-2.5 py-1 text-xs font-semibold text-sage-700">Budget {{ number_format((float) $selectionRequest->budget, 0, ',', ' ') }}&nbsp;€</span>
+                                <span class="shrink-0 rounded-full bg-sage-100 px-2.5 py-1 text-xs font-semibold text-sage-700">Budget @money($selectionRequest->budget)</span>
                             </div>
                             <p class="mt-1.5 text-sm text-ink/60">
                                 Cherche avant le {{ $selectionRequest->target_date?->isoFormat('D MMMM') }}

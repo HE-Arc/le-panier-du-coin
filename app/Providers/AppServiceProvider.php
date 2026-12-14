@@ -7,6 +7,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Blade;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -30,5 +31,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('auth', fn (Request $r) => Limit::perMinute(5)->by($r->ip()));
         RateLimiter::for('write', fn (Request $r) => Limit::perMinute(30)->by($r->user()?->id ?: $r->ip()));
         RateLimiter::for('message', fn (Request $r) => Limit::perMinute(10)->by($r->user()?->id ?: $r->ip()));
+
+        Blade::directive('money', fn (string $expression) => "<?php echo e(\\App\\Support\\Money::format($expression)); ?>");
     }
 }

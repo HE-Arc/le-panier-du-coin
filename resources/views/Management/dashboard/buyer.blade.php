@@ -51,7 +51,7 @@
                                 @endif
                             </div>
                             <p class="mt-1 text-sm text-ink/60">
-                                <span class="font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</span>
+                                <span class="font-semibold text-terracotta-600">@money($article->price)</span>
                                 · {{ $article->seller?->name }}
                                 · {{ $article->location }}
                                 @if ($purchase->latestMessage)
@@ -94,11 +94,17 @@
                                     · {{ $demande->answers_count }} {{ Str::plural('réponse', $demande->answers_count) }}
                                 </p>
                             </div>
-                            <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</x-ui.badge>
+                            <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget @money($demande->budget)</x-ui.badge>
                         </div>
                         <div class="mt-4 flex flex-wrap gap-3">
                             <a href="{{ route('requests.edit', $demande) }}" class="rounded-xl bg-sage-500 px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-sage-600">Gérer</a>
-
+                            @can('delete',$demande)
+                                <form method="POST" action="{{route('requests.destroy',$demande)}}" onsubmit="return confirm('Supprimer définitevement cette demande ? Cette action est irréversible.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="rounded-xl border border-terracotta-200 px-4 py-2.5 text-sm font-semibold text-terracotta-600 transition hover:bg-terracotta-50">Supprimer</button>
+                                </form>
+                            @endcan
                             @forelse ($demande->conversations as $conversation)
                                 <a href="{{ route('conversations.show', $conversation) }}"
                                    class="rounded-xl border border-ink/15 bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/30">
@@ -125,7 +131,7 @@
 
         <!-- Suppression de compte -->
         <x-ui.deletion-card title="Se désinscrire" description="Supprime définitivement ton compte." class="mt-10">
-            <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" onsubmit="return confirm('Supprimer définitivement ton compte, tes annonces et tes demandes ? Cette action est irréversible.')">
                 @csrf
                 @method('DELETE')
                 <div class="flex-1">
