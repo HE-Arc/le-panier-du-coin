@@ -48,7 +48,7 @@
                             <span class="block max-w-[14rem] truncate text-sm font-semibold text-ink">{{ $article->title }}</span>
                             <span class="text-xs text-ink/55">{{ $article->status->label() }}</span>
                         </span>
-                            <span class="shrink-0 text-sm font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</span>
+                            <span class="shrink-0 text-sm font-semibold text-terracotta-600">@money($article->price)</span>
                         </a>
                     @endif
                 </div>

@@ -51,7 +51,7 @@
                                 @endif
                             </div>
                             <p class="mt-1 text-sm text-ink/60">
-                                <span class="font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</span>
+                                <span class="font-semibold text-terracotta-600">@money($article->price)</span>
                                 · {{ $article->seller?->name }}
                                 · {{ $article->location }}
                                 @if ($purchase->latestMessage)
@@ -94,7 +94,7 @@
                                     · {{ $demande->answers_count }} {{ Str::plural('réponse', $demande->answers_count) }}
                                 </p>
                             </div>
-                            <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</x-ui.badge>
+                            <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget @money($demande->budget)</x-ui.badge>
                         </div>
                         <div class="mt-4 flex flex-wrap gap-3">
                             <a href="{{ route('requests.edit', $demande) }}" class="rounded-xl bg-sage-500 px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-sage-600">Gérer</a>

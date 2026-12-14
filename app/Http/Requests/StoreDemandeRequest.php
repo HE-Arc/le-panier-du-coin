@@ -21,7 +21,7 @@ class StoreDemandeRequest extends FormRequest
         return [
             'titre' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:2000'],
-            'budget' => ['required', 'numeric', 'min:0', 'max:999999'],
+            'budget' => ['required', 'numeric', 'decimal:0,2','min:0', 'max:999999'],
             'categorie' => ['required', Rule::exists('categories', 'id')],
             'date' => $isUpdate
                 ? ['required', 'date']
@@ -35,7 +35,7 @@ class StoreDemandeRequest extends FormRequest
     {
         return [
             'titre' => 'titre',
-            'prix' => 'prix',
+            'budget' => 'budget',
             'brand' => 'marque',
             'categorie' => 'catégorie',
             'etat' => 'état',

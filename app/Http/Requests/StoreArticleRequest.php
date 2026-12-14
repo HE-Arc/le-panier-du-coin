@@ -24,7 +24,7 @@ class StoreArticleRequest extends FormRequest
             'cover' => ['nullable', 'string', 'max:64'],
             'titre' => ['required', 'string', 'max:80'],
             'description' => ['required', 'string', 'max:2000'],
-            'prix' => ['required', 'numeric', 'min:0', 'max:999999'],
+            'prix' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:999999'],
             'brand' => ['required', 'string', 'max:255'],
             'negociation' => ['sometimes', 'boolean'],
             'categorie' => ['required', Rule::exists('categories', 'id')],

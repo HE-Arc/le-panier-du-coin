@@ -68,7 +68,7 @@
                             <th scope="row" class="px-4 py-3.5 font-display font-semibold text-ink">
                                 <a href="{{ route('articles.show', $article) }}" class="hover:text-terracotta-600">{{ $article->title }}</a>
                             </th>
-                            <td class="px-4 py-3.5 font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</td>
+                            <td class="px-4 py-3.5 font-semibold text-terracotta-600">@money($article->price)</td>
                             <td class="px-4 py-3.5">
                             <x-ui.badge size="sm" :class="$statusBadges[$article->status->value] ?? ''">
                                 {{ $article->status->label() }}
@@ -107,7 +107,7 @@
                             <h3 class="font-display font-semibold text-ink">
                                 <a href="{{ route('articles.show', $article) }}" class="hover:text-terracotta-600">{{ $article->title }}</a>
                             </h3>
-                            <p class="shrink-0 font-semibold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</p>
+                            <p class="shrink-0 font-semibold text-terracotta-600">@money($article->price)</p>
                         </div>
                         <p class="mt-2">
                         <x-ui.badge size="sm" :class="$statusBadges[$article->status->value] ?? ''">

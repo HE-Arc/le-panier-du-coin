@@ -59,7 +59,7 @@
                         <p class="text-xs font-bold uppercase tracking-[0.12em] text-sage-600">{{ $article->category?->title }}</p>
                         <h1 class="mt-2 font-display text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl">{{ $article->title }}</h1>
                     </div>
-                    <p class="font-display text-3xl font-bold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</p>
+                    <p class="font-display text-3xl font-bold text-terracotta-600">@money($article->price)</p>
                 </div>
 
                 <p class="mt-3 text-sm text-ink/60">{{ $article->location }} · mis en ligne {{ $article->published_at?->diffForHumans() ?? 'récemment' }}</p>

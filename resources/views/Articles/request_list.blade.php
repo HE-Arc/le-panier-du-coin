@@ -94,7 +94,7 @@
                         </p>
                     </div>
                     <div class="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-                        <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget {{ (float) $demande->budget }}&nbsp;€</x-ui.badge>
+                        <x-ui.badge size="sm" class="bg-sage-100 text-sage-700">Budget @money($demande->budget)</x-ui.badge>
                         <x-ui.badge size="sm" :class="$demande->status->badgeClasses()">{{ $demande->status->label() }}</x-ui.badge>
                         @if ($demande->isContactable())
                             @auth
