@@ -60,7 +60,7 @@ class RequestsController extends Controller
 
         return redirect()
             ->route('dashboard.buyer')
-            ->with('success', 'ItemRequest publiée.');
+            ->with('success', 'Demande publiée.');
     }
 
     // Page "Gérer" : formulaire de modification d'une demande
@@ -95,7 +95,7 @@ class RequestsController extends Controller
 
         return redirect()
             ->route('dashboard.buyer')
-            ->with('success', 'ItemRequest mise à jour.');
+            ->with('success', 'Demande mise à jour.');
     }
 
     // Suppression d'une demande
@@ -106,7 +106,7 @@ class RequestsController extends Controller
 
         return redirect()
             ->route('dashboard.buyer')
-            ->with('success', 'ItemRequest supprimée.');
+            ->with('success', 'Demande supprimée.');
     }
 
 

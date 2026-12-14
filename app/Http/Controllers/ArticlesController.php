@@ -106,7 +106,7 @@ class ArticlesController extends Controller
 
         return redirect()
             ->route('dashboard.seller')
-            ->with('success', 'Annonce créée avec succès.');
+            ->with('success', 'Annonce publiée.');
     }
     //pour récupérer les infos d'un article dans la page d'édition
     public function edit(Request $request, Article $article): View{
