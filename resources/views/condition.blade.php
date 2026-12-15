@@ -29,13 +29,11 @@
                 <p class="mt-3 text-sm text-ink/60">Dernière mise à jour&nbsp;: 20 octobre 2026 · Version 1.0</p>
             </header>
 
-            <div class="mt-6 rounded-2xl border border-terracotta-200 bg-terracotta-50 p-4 sm:p-5">
-                <p class="text-sm leading-relaxed text-terracotta-800">
-                    <span class="font-semibold">Résumé rédigé pour la maquette — à remplacer par la version validée.</span>
-                    Ce texte sert uniquement à présenter la structure et le ton des conditions&nbsp;: il sera relu et
-                    signé avant toute mise en ligne réelle du site.
-                </p>
-            </div>
+            <p class="mt-6 rounded-2xl border border-terracotta-200 bg-terracotta-50 p-4 sm:p-5 text-sm leading-relaxed text-terracotta-800">
+                <span class="font-semibold">Résumé rédigé pour la maquette — à remplacer par la version validée.</span>
+                Ce texte sert uniquement à présenter la structure et le ton des conditions&nbsp;: il sera relu et
+                signé avant toute mise en ligne réelle du site.
+            </p>
 
             <div class="mt-8 space-y-9">
 

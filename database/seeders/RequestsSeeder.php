@@ -6,7 +6,7 @@ namespace Database\Seeders;
 
 use App\Enums\RequestStatus;
 use App\Models\Category;
-use App\Models\Request;
+use App\Models\ItemRequest;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -89,7 +89,7 @@ class RequestsSeeder extends Seeder
                 'published_at' => now()->subDays(5),
             ],
             [
-                'title' => "Demande en brouillon (ne doit pas s'afficher)",
+                'title' => "ItemRequest en brouillon (ne doit pas s'afficher)",
                 'description' => "Test du filtre de statut, cette demande ne doit pas apparaître sur la page d'accueil.",
                 'location' => 'Centre-ville',
                 'budget' => 50.00,
@@ -107,7 +107,7 @@ class RequestsSeeder extends Seeder
 
             unset($data['category'], $data['requester']);
 
-            Request::firstOrCreate(
+            ItemRequest::firstOrCreate(
                 ['title' => $data['title']],
                 array_merge($data, [
                     'requester_id' => $requester->id,

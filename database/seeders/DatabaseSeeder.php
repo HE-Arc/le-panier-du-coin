@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ArticlesSeeder::class,
             ReviewsSeeder::class,
             RequestsSeeder::class,
+            ConversationsSeeder::class,
         ]);
     }
 }

@@ -59,7 +59,7 @@
                         <p class="text-xs font-bold uppercase tracking-[0.12em] text-sage-600">{{ $article->category?->title }}</p>
                         <h1 class="mt-2 font-display text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl">{{ $article->title }}</h1>
                     </div>
-                    <p class="font-display text-3xl font-bold text-terracotta-600">{{ number_format((float) $article->price, 0, ',', ' ') }}&nbsp;€</p>
+                    <p class="font-display text-3xl font-bold text-terracotta-600">@money($article->price)</p>
                 </div>
 
                 <p class="mt-3 text-sm text-ink/60">{{ $article->location }} · mis en ligne {{ $article->published_at?->diffForHumans() ?? 'récemment' }}</p>
@@ -101,32 +101,36 @@
                             {{ mb_strtoupper(mb_substr($article->seller->name, 0, 1)) }}
                         </span>
                         <div class="min-w-0">
-                            <a href="{{ route('seller') }}" class="font-display font-semibold text-ink hover:text-terracotta-600">
+                            <span class="font-display font-semibold text-ink">
                                 {{ $article->seller->name }}
-                            </a>
+                            </span>
                             <p class="text-xs text-ink/60">
                                 {{ $article->seller->neighborhood ?? 'Quartier non renseigné' }}
                             </p>
                         </div>
-                        <a href="{{ route('seller') }}" class="ml-auto hidden shrink-0 text-sm font-semibold text-terracotta-600 hover:text-terracotta-700 sm:block">
+                        <a href="{{ route('seller', $article->seller) }}" class="ml-auto hidden shrink-0 text-sm font-semibold text-terracotta-600 hover:text-terracotta-700 sm:block">
                             Voir le profil <span aria-hidden="true">→</span>
                         </a>
                     </div>
-                    @if (Auth::user()?->id === $article->seller_id)
-                        <a href="{{ route('articles.edit', $article) }}" class="mt-4 inline-block rounded-xl border border-ink/15 bg-paper px-5 py-3 text-center text-sm font-semibold text-ink transition hover:border-terracotta-300 hover:text-terracotta-600">
+                    @can('update', $article)
+	                    <a href="{{ route('articles.edit', $article) }}" class="mt-4 inline-block rounded-xl border border-ink/15 bg-paper px-5 py-3 text-center text-sm font-semibold text-ink transition hover:border-terracotta-300 hover:text-terracotta-600">
                             Modifier mon annonce
                         </a>
+                    @endcan
+                    @if ($article->isContactable())
+                        <div class="mt-4">
+                            @auth
+                                @if (auth()->id() !== $article->seller_id)
+                                    <form method="POST" action="{{ route('articles.contact', $article) }}">
+                                        @csrf
+                                        <x-ui.button size="sm" class="w-full">Contacter le vendeur</x-ui.button>
+                                    </form>
+                                @endif
+                            @else
+                                <x-ui.button :href="route('login')" size="sm" class="block w-full">Contacter le vendeur</x-ui.button>
+                            @endauth
+                        </div>
                     @endif
-                    <!--
-                    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
-                        <button type="button" class="rounded-xl bg-terracotta-500 px-5 py-3 text-center text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
-                            Contacter le vendeur
-                        </button>
-                        <button type="button" class="rounded-xl border border-ink/15 bg-paper px-5 py-3 text-center text-sm font-semibold text-ink transition hover:border-ink/30">
-                            Ajouter aux favoris
-                        </button>
-                    </div>
-                    -->
                 </div>
 
                 <!-- TODO: dans la Bdd avoir éventuellement un type de remise d'un articles? -->
@@ -140,7 +144,7 @@
 
 
     <!-- ============================ DANS LE MÊME QUARTIER ============================ -->
-    <!--
+    {{--
     <section class="mx-auto max-w-6xl px-4 py-12">
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -164,7 +168,7 @@
                 <div class="flex flex-1 flex-col p-4">
                     <div class="flex items-start justify-between gap-3">
                         <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">Tabouret de bar en bois</h3>
-                        <p class="shrink-0 font-semibold text-terracotta-600">15&nbsp;€</p>
+                        <p class="shrink-0 font-semibold text-terracotta-600">15&nbsp;CHF</p>
                     </div>
                     <p class="mt-1 text-sm text-ink/60">Camille · Quartier des Tilleuls</p>
                     <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">
@@ -181,7 +185,7 @@
                 <div class="flex flex-1 flex-col p-4">
                     <div class="flex items-start justify-between gap-3">
                         <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">Romans jeunesse (lot de 12)</h3>
-                        <p class="shrink-0 font-semibold text-terracotta-600">8&nbsp;€</p>
+                        <p class="shrink-0 font-semibold text-terracotta-600">8&nbsp;CHF</p>
                     </div>
                     <p class="mt-1 text-sm text-ink/60">Inès · Quartier des Tilleuls</p>
                     <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">
@@ -198,7 +202,7 @@
                 <div class="flex flex-1 flex-col p-4">
                     <div class="flex items-start justify-between gap-3">
                         <h3 class="font-display font-semibold leading-snug text-ink group-hover:text-terracotta-600">Cache-pots en terre cuite (x3)</h3>
-                        <p class="shrink-0 font-semibold text-terracotta-600">12&nbsp;€</p>
+                        <p class="shrink-0 font-semibold text-terracotta-600">12&nbsp;CHF</p>
                     </div>
                     <p class="mt-1 text-sm text-ink/60">Karim · Quartier des Tilleuls</p>
                     <div class="mt-auto flex items-center justify-between pt-3 text-xs text-ink/60">
@@ -210,4 +214,5 @@
 
         </div>
     </section>
+--}}
 @endsection

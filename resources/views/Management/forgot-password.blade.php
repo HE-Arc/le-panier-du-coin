@@ -21,8 +21,13 @@
             </p>
         </div>
 
+        @if (session('status'))
+            <x-ui.alert class="mb-6">
+                Si un compte existe pour cette adresse, un lien de réinitialisation vient d'être envoyé.
+            </x-ui.alert>
+        @endif
         <!-- Carte de réinitialisation -->
-        <div class="rounded-3xl border border-ink/10 bg-paper p-6 shadow-soft sm:p-8">
+        <x-ui.auth-card>
             <span class="grid h-11 w-11 place-items-center rounded-xl bg-sage-100 text-sage-600" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
                     <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
@@ -35,35 +40,26 @@
                 nous t'enverrons un lien pour choisir un nouveau mot de passe.
             </p>
 
-            <!-- TODO: brancher ce formulaire sur une route POST + envoi d'e-mail quand la BDD sera prête. -->
-            <form onsubmit="return false" class="mt-6 space-y-5">
-                <div>
-                    <label for="email" class="mb-1.5 block text-sm font-semibold text-ink">Adresse e-mail</label>
-                    <input id="email" name="email" type="email" required autocomplete="email" placeholder="camille@exemple.fr"
-                           class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
-                </div>
+            <form method="POST" action="{{route('password.email')}}" class="mt-6 space-y-5">
+                @csrf
+                <x-ui.field for="email" label="Adresse e-mail" size="sm">
+                    <x-ui.input id="email" name="email" type="email" required autocomplete="email" placeholder="camille@exemple.fr" value="{{ old('email') }}" class="mt-1.5" />
+                    @error('email')
+                        <p class="mt-1 text-xs text-terracotta-600">{{ $message }}</p>
+                    @enderror
+                </x-ui.field>
 
-                <!-- TODO: repasser ce bouton en type="submit" quand la route POST existera. -->
-                <button type="button" class="w-full rounded-xl bg-terracotta-500 px-6 py-3 text-sm font-semibold text-paper shadow-soft transition hover:bg-terracotta-600">
+                <x-ui.button type="submit" class="w-full">
                     Recevoir le lien de réinitialisation
-                </button>
+                </x-ui.button>
             </form>
-
-            <!-- État de confirmation (affiché pour la démonstration) -->
-            <div role="status" class="mt-6 flex items-start gap-3 rounded-2xl border border-sage-200 bg-sage-50 p-4">
-                <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sage-500 text-xs font-bold text-white" aria-hidden="true">✓</span>
-                <p class="text-sm leading-relaxed text-sage-800">
-                    <span class="font-semibold">État de démonstration.</span>
-                    Si un compte existe avec cet email, un lien de réinitialisation vient d'être envoyé. Vérifie aussi tes spams.
-                </p>
-            </div>
 
             <p class="mt-6 border-t border-ink/10 pt-5 text-center text-sm text-ink/70">
                 <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 font-semibold text-terracotta-600 hover:text-terracotta-700">
                     <span aria-hidden="true">←</span> Retour à la connexion
                 </a>
             </p>
-        </div>
+        </x-ui.auth-card>
 
         <p class="mt-6 text-center text-sm">
             <a href="{{ route('home') }}" class="font-semibold text-ink/60 hover:text-terracotta-600">Retour à l'accueil</a>

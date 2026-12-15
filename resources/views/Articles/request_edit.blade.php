@@ -1,0 +1,74 @@
+@extends("layout.app")
+@section('title', "Gérer la demande")
+@section("content")
+        <!-- ============================ TÊTE DE FORMULAIRE ============================ -->
+    <section class="border-b border-ink/10 bg-paper">
+        <div class="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+            <x-ui.breadcrumb size="xs" :items="[
+                ['label' => 'Accueil', 'url' => route('home')],
+                ['label' => 'Mes demandes', 'url' => route('dashboard.buyer')],
+                ['label' => 'Gérer la demande'],
+            ]" />
+
+            <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <h1 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Gérer la demande</h1>
+                    <p class="mt-2 text-sm text-ink/65">Mets à jour les informations de «&nbsp;{{ $demande->title }}&nbsp;».</p>
+                </div>
+                <x-ui.badge :class="$demande->status->badgeClasses()">{{ $demande->status->label() }}</x-ui.badge>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================ FORMULAIRE ============================ -->
+    <section class="mx-auto max-w-3xl px-4 py-8">
+        <form method="POST" action="{{ route('requests.update', $demande) }}" class="space-y-6">
+            @csrf
+            @method('PUT')
+
+            <!-- ---------- Statut ---------- -->
+            <fieldset class="rounded-2xl border border-ink/10 bg-paper p-5 shadow-soft sm:p-6">
+                <legend class="px-1 font-display text-lg font-semibold text-ink">Statut de la demande</legend>
+                <div class="mt-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-6">
+                    @foreach ($statuses as $status)
+                        <x-ui.radio
+                            name="statut"
+                            :value="$status->value"
+                            :checked="old('statut', $demande->status->value) === $status->value"
+                            :label="$status->label()"
+                        />
+                    @endforeach
+                </div>
+                <p class="mt-3 text-xs text-ink/55">Passe-la en «&nbsp;Pourvue&nbsp;» quand tu as trouvé ton objet.</p>
+            </fieldset>
+
+            @include('Articles.partials.request-fields', [
+                'itemRequest' => $demande,
+                'categories' => $categories,
+                'quartiers' => $quartiers,
+                'quartierValue' => $quartierSlug,
+                'labelSize' => 'lg',
+                'showHelp' => false,
+                'minDate' => null,
+                'budgetPlaceholder' => null,
+            ])
+
+            <!-- ---------- Actions ---------- -->
+            <div class="flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
+                <x-ui.button class="sm:flex-1">Mettre à jour</x-ui.button>
+                <x-ui.button variant="secondary" :href="route('dashboard.buyer')" class="sm:flex-1">Annuler</x-ui.button>
+            </div>
+        </form>
+
+        <!-- ---------- Suppression ---------- -->
+        @can('delete', $demande)
+        <x-ui.deletion-card title="Supprimer la demande" description="La demande et ses réponses seront définitvement supprimées." class="mt-8">
+            <form method="POST" action="{{route('requests.destroy',$demande)}}" class="mt-4" onsubmit="return confirm('Supprimer définitivement cette demande ? Cette action est irréversible.')">
+                @csrf
+                @method('DELETE')
+                <x-ui.button size="sm">Supprimer la demande</x-ui.button>
+            </form>
+        </x-ui.deletion-card>
+        @endcan
+    </section>
+@endsection
