@@ -8,6 +8,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Validation\Rules\Password;
@@ -29,6 +30,10 @@ class AppServiceProvider extends ServiceProvider
     {
         // Dates en français (diffForHumans, translatedFormat, ...)
         Carbon::setLocale(config('app.locale'));
+
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
 
         // Politique de mot de passe unique du projet : les controllers
         // l'appliquent via PasswordRule::defaults() (inscription, reset).
