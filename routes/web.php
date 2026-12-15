@@ -3,6 +3,8 @@
 use App\Http\Controllers\ArticlesController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
@@ -84,6 +86,15 @@ Route::post('/deconnexion', [AuthenticatedSessionController::class, 'destroy'])
     ->name('logout');
 Route::get('/mot-de-passe-oublie', [ForgotPasswordController::class, 'create'])
     ->name('password.request');
+Route::post('/mot-de-passe-oublie', [PasswordResetLinkController::class, 'store'])
+    ->middleware(['guest', 'throttle:auth'])
+    ->name('password.email');
+Route::get('/reinitialiser-mot-de-passe/{token}', [NewPasswordController::class, 'create'])
+    ->middleware('guest')
+    ->name('password.reset');
+Route::post('/reinitialiser-mot-de-passe', [NewPasswordController::class, 'store'])
+    ->middleware('guest')
+    ->name('password.update');
 Route::delete('/compte', [ProfileController::class, 'destroy'])
     ->middleware(['auth', 'throttle:write'])
     ->name('profile.destroy');

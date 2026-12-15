@@ -6,12 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 
 class RegisteredUserController extends Controller
 {
     public function create()
     {
-        return view('Management.register');
+        return view('Management.register', ['passwordRule' => PasswordRule::defaults()]);
     }
 
     public function store(Request $request)
@@ -19,7 +20,7 @@ class RegisteredUserController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'unique:users'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'confirmed', PasswordRule::defaults()],
             'conditions' => ['required', 'accepted'],
         ]);
 

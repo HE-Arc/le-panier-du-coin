@@ -22,26 +22,28 @@
         </div>
 
         <!-- Carte de connexion -->
-        <div class="rounded-3xl border border-ink/10 bg-paper p-6 shadow-soft sm:p-8">
+        <x-ui.auth-card>
             <h1 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Se connecter</h1>
             <p class="mt-2 text-sm leading-relaxed text-ink/65">Heureux de te revoir&nbsp;! Retrouve tes annonces, tes demandes et tes messages.</p>
 
+            @if (session('status'))
+                <x-ui.alert class="mt-4">
+                    {{ session('status') }}
+                </x-ui.alert>
+            @endif
+
             <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-5">
                 @csrf
-                <div>
-                    <label for="email" class="mb-1.5 block text-sm font-semibold text-ink">Adresse e-mail</label>
-                    <input id="email" name="email" type="email" required autocomplete="email" placeholder="camille@exemple.fr" value="{{ old('email') }}"
-                           class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
+                <x-ui.field for="email" label="Adresse e-mail" size="sm">
+                    <x-ui.input id="email" name="email" type="email" required autocomplete="email" placeholder="camille@exemple.fr" value="{{ old('email') }}" class="mt-1.5" />
                     @error('email')
                         <p class="mt-1 text-xs text-terracotta-600">{{ $message }}</p>
                     @enderror
-                </div>
+                </x-ui.field>
 
-                <div>
-                    <label for="mot-de-passe" class="mb-1.5 block text-sm font-semibold text-ink">Mot de passe</label>
+                <x-ui.field for="mot-de-passe" label="Mot de passe" size="sm">
                     <div class="relative">
-                        <input id="mot-de-passe" name="password" type="password" required autocomplete="current-password" placeholder="Ton mot de passe"
-                               class="w-full rounded-xl border border-ink/15 bg-cream py-3 pl-4 pr-12 text-sm text-ink placeholder:text-ink/40 focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-200">
+                        <x-ui.input id="mot-de-passe" name="password" type="password" required autocomplete="current-password" placeholder="Ton mot de passe" class="mt-1.5 pr-12" />
                         <button type="button" data-toggle-password="mot-de-passe" aria-pressed="false" class="absolute inset-y-0 right-0 grid w-12 place-items-center rounded-r-xl text-ink/50 hover:text-ink"
                                 aria-label="Afficher le mot de passe">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
@@ -50,15 +52,11 @@
                             </svg>
                         </button>
                     </div>
-                </div>
+                </x-ui.field>
 
                 <div class="flex items-center justify-between gap-3">
-                    <label for="rester-connecte" class="flex cursor-pointer items-center gap-2 text-sm text-ink/75">
-                        <input id="rester-connecte" name="remember" type="checkbox" value="1"
-                               class="h-4 w-4 rounded border-ink/25 text-terracotta-500 focus:ring-terracotta-300">
-                        Rester connecté
-                    </label>
-                    {{-- <a href="{{ route('password.request') }}" class="text-sm font-semibold text-terracotta-600 hover:text-terracotta-700">Mot de passe oublié&nbsp;?</a> --}}
+                    <x-ui.checkbox id="rester-connecte" name="remember" value="1" label="Rester connecté" :checked="old('remember')" />
+                    <a href="{{ route('password.request') }}" class="text-sm font-semibold text-terracotta-600 hover:text-terracotta-700">Mot de passe oublié&nbsp;?</a>
                 </div>
 
                 <x-ui.button class="w-full">
@@ -70,7 +68,7 @@
                 Pas encore de compte&nbsp;?
                 <a href="{{ route('register') }}" class="font-semibold text-terracotta-600 hover:text-terracotta-700">Créer un compte</a>
             </p>
-        </div>
+        </x-ui.auth-card>
 
         <p class="mt-6 flex items-center justify-center gap-1.5 text-center text-xs text-ink/45">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true">
