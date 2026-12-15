@@ -26,8 +26,6 @@
             <h1 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Créer mon compte</h1>
             <p class="mt-2 text-sm leading-relaxed text-ink/65">Rejoins les habitants qui font vivre la brocante du quartier&nbsp;: vends, cherche et discute près de chez toi.</p>
 
-            <x-form-errors />
-
             <form method="POST" action="{{ route('register.store') }}" class="mt-6 space-y-5">
                 @csrf
                 <x-ui.field for="nom" label="Nom complet" size="sm">

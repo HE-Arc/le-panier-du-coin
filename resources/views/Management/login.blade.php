@@ -32,8 +32,6 @@
                 </x-ui.alert>
             @endif
 
-            <x-form-errors />
-
             <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-5">
                 @csrf
                 <x-ui.field for="email" label="Adresse e-mail" size="sm">

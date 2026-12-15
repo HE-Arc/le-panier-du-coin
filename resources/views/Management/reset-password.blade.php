@@ -11,8 +11,6 @@
       </x-ui.alert>
     @endif
 
-    <x-form-errors />
-
     <form method="POST" action="{{ route('password.update') }}" class="mt-6 space-y-5">
       @csrf
       <input type="hidden" name="token" value="{{ $token }}">
