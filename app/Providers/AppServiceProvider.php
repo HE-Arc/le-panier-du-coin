@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
     {
         // Dates en français (diffForHumans, translatedFormat, ...)
         Carbon::setLocale(config('app.locale'));
+
+        // Politique de mot de passe unique du projet : les controllers
+        // l'appliquent via PasswordRule::defaults() (inscription, reset).
+        Password::defaults(fn () => Password::min(8)->mixedCase()->numbers());
 
         RateLimiter::for('global', fn (Request $r) => Limit::perMinute(120)->by($r->user()?->id ?: $r->ip()));
         RateLimiter::for('auth', fn (Request $r) => Limit::perMinute(5)->by($r->ip()));

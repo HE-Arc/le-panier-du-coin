@@ -44,7 +44,7 @@
 
                 <x-ui.field for="mot-de-passe" label="Mot de passe" size="sm">
                     <div class="relative">
-                        <x-ui.input id="mot-de-passe" name="password" type="password" required autocomplete="new-password" placeholder="8 caractères minimum" class="mt-1.5 pr-12" />
+                        <x-ui.input id="mot-de-passe" name="password" type="password" required autocomplete="new-password" placeholder="{{ $passwordRule->appliedRules()['min'] }} caractères minimum" passwordrules="{{ $passwordRule->toPasswordRulesString() }}" class="mt-1.5 pr-12" />
                         @error('password')
                             <p class="mt-1 text-xs text-terracotta-600">{{ $message }}</p>
                         @enderror
@@ -57,24 +57,7 @@
                         </button>
                     </div>
 
-                    <!-- Règles du mot de passe (état statique pour la maquette) -->
-                    <ul class="mt-3 space-y-1.5 text-xs text-ink/65">
-                        <li class="flex items-center gap-2 text-sage-700">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 text-sage-500" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                            8 caractères minimum
-                            <span class="sr-only">— règle remplie</span>
-                        </li>
-                        <li class="flex items-center gap-2 text-sage-700">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 text-sage-500" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                            Une lettre majuscule
-                            <span class="sr-only">— règle remplie</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-3.5 w-3.5 shrink-0 text-ink/35" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
-                            Au moins un chiffre
-                            <span class="sr-only">— règle non remplie</span>
-                        </li>
-                    </ul>
+                    <x-ui.password-requirements :password-rule="$passwordRule" />
                 </x-ui.field>
 
                 <x-ui.field for="confirmation" label="Confirme le mot de passe" size="sm">
